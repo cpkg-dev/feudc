@@ -1,3 +1,21 @@
+/*
+ * feudc  :  a argument parser for C
+ * Copyright (C) 2026 cpkg-team
+
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
 #include "../include/feudc.h"
 #include <string.h>
 
@@ -22,34 +40,41 @@ int compare(char *origin, char *checking_against, int count) {
   return 1;
 }
 
-void handle_catch_flags(char **flags, void (*function)(void)) {
-  if (function == NULL || flags == NULL || captured_argc < 2) {
-    return;
-  }
-
-  for (int i = 1; i < captured_argc; i++) {  // Go through argv
-    for (int x = 0; flags[x] != NULL; x++) { // Stop at NULL terminator
-      if (compare(flags[x], captured_argv[i], x) == 0) {
+int checking(char **checking_array, void (*function)(void)) {
+  for (int i = 1; i < captured_argc; i++) {           // Go through argv
+    for (int x = 0; checking_array[x] != NULL; x++) { // Stop at NULL terminator
+      if (compare(checking_array[x], captured_argv[i], x) == 0) {
         function();
-        return;
+        return 0;
       }
     }
   }
+
+  return 1;
 }
 
-void handle_catch_options(char **options, void (*function)(void)) {
-  if (function == NULL || options == NULL || captured_argc < 2) {
-    return;
+int handle_catch_flags(char **flags, void (*function)(void)) {
+  if (function == NULL || flags == NULL || captured_argc < 2) {
+    return 0;
   }
 
-  for (int i = 1; i < captured_argc; i++) {    // Go through argv
-    for (int x = 0; options[x] != NULL; x++) { // Stop at NULL terminator
-      if (compare(options[x], captured_argv[i], x) == 0) {
-        function();
-        return;
-      }
-    }
+  if (checking(flags, function) != 0) {
+    return 1;
   }
+
+  return 0;
+}
+
+int handle_catch_options(char **options, void (*function)(void)) {
+  if (function == NULL || options == NULL || captured_argc < 2) {
+    return 1;
+  }
+
+  if (checking(options, function) != 0) {
+    return 1;
+  }
+
+  return 0;
 }
 
 feudc_type feudc = {

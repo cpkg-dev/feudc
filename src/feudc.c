@@ -1,48 +1,43 @@
 #include "../include/feudc.h"
 #include <stdio.h>
+#include <string.h>
 
-int capured_argc = 0;
+int captured_argc = 0;
 char **captured_argv = NULL;
 
 void handle_argument_capture(int argc, char **argv) {
-  capured_argc = argc;
+  captured_argc = argc;
   captured_argv = argv;
 
   return;
 }
 
-int check_flag(char *flag) {
-  printf("%s\n", flag);
+int check_flag(char *flag, char *checking_flag, int count) {
+  if (flag == NULL)
+    return 1;
 
-  for (int i; i < capured_argc; i++) {
-    if (flag != captured_argv[i]) {
-      return 1;
-    } else {
-      break;
-    }
+  if (strcmp(flag, checking_flag) == 0) {
+    return 0;
   }
 
-  return 0;
+  return 1;
 }
 
 void handle_catch_flags(char **flags, void (*function)(void)) {
-  printf("arguments captured: %d\n", capured_argc);
-
-  if (function == NULL)
+  if (function == NULL || flags == NULL || captured_argc < 2) {
     return;
-
-  for (int i; i < sizeof(flags); i++) {
-    if (!check_flag(flags[i])) {
-      continue;
-    } else {
-      break;
-    }
   }
 
-  function();
-
-  return;
+  for (int i = 1; i < captured_argc; i++) {  // Go through argv
+    for (int x = 0; flags[x] != NULL; x++) { // Stop at NULL terminator
+      if (check_flag(flags[x], captured_argv[i], x) == 0) {
+        function();
+        return;
+      }
+    }
+  }
 }
+
 void handle_catch_options() { return; }
 
 feudc_type feudc = {

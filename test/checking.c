@@ -12,7 +12,7 @@ void print_goodbye() {
 }
 
 int main(int argc, char **argv) {
-  feudc.capture(argc, argv);
+  feudc.capture(argc, argv); // Unmodified
 
   // Set flags that feudc will check for (when called to check for them)
   feudc.flags = (char *[]){"--hello", "-h", "--bye", "-b", NULL};

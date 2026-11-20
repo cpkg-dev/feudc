@@ -37,7 +37,7 @@ void handle_catch_flags(char **flags, void (*function)(void)) {
   }
 }
 
-void handle_catch_options() { return; }
+void handle_catch_options(char **options, void (*function)(void)) { return; }
 
 feudc_type feudc = {
     .capture = handle_argument_capture,

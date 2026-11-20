@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 void print_hello() {
-  printf("Hello, World!\n");
+  printf("Hello!\n");
   return;
 }
 
@@ -11,12 +11,18 @@ void print_goodbye() {
   return;
 }
 
-int main(void) {
-  feudc.flags = (char *[]){"--help", "-h", NULL};
+int main(int argc, char **argv) {
+  feudc.capture(argc, argv);
+
+  // Set flags that feudc will check for (when called to check for them)
+  feudc.flags = (char *[]){"--hello", "-h", "--bye", "-b", NULL};
 
   // Only supports void functions, int currently doesnt work.
-  feudc.catch_flags((char *)(feudc.flags[1]), print_hello);
-  feudc.catch_flags((char *)(feudc.flags[1]), print_goodbye);
+  feudc.catch_flags((char *[]){feudc.flags[0], feudc.flags[1], NULL},
+                    print_hello);
+
+  feudc.catch_flags((char *[]){feudc.flags[2], feudc.flags[3], NULL},
+                    print_goodbye);
 
   return 0;
 }

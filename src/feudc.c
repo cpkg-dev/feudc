@@ -11,11 +11,11 @@ void handle_argument_capture(int argc, char **argv) {
   return;
 }
 
-int check_flag(char *flag, char *checking_flag, int count) {
-  if (flag == NULL)
+int compare(char *origin, char *checking_against, int count) {
+  if (origin == NULL)
     return 1;
 
-  if (strcmp(flag, checking_flag) == 0) {
+  if (strcmp(origin, checking_against) == 0) {
     return 0;
   }
 
@@ -29,7 +29,7 @@ void handle_catch_flags(char **flags, void (*function)(void)) {
 
   for (int i = 1; i < captured_argc; i++) {  // Go through argv
     for (int x = 0; flags[x] != NULL; x++) { // Stop at NULL terminator
-      if (check_flag(flags[x], captured_argv[i], x) == 0) {
+      if (compare(flags[x], captured_argv[i], x) == 0) {
         function();
         return;
       }
@@ -37,7 +37,20 @@ void handle_catch_flags(char **flags, void (*function)(void)) {
   }
 }
 
-void handle_catch_options(char **options, void (*function)(void)) { return; }
+void handle_catch_options(char **options, void (*function)(void)) {
+  if (function == NULL || options == NULL || captured_argc < 2) {
+    return;
+  }
+
+  for (int i = 1; i < captured_argc; i++) {    // Go through argv
+    for (int x = 0; options[x] != NULL; x++) { // Stop at NULL terminator
+      if (compare(options[x], captured_argv[i], x) == 0) {
+        function();
+        return;
+      }
+    }
+  }
+}
 
 feudc_type feudc = {
     .capture = handle_argument_capture,

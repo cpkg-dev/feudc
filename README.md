@@ -32,13 +32,13 @@ just install # You will be prompted for super user when needed
 
 ### feudc functions:
 
-| Functions                                                     | Action                                                     |
-| :------------------------------------------------------------ | :--------------------------------------------------------- |
-| `feudc.capture(int argc, char** argv)`                        | Install a package from the cpkg package registry to system |
-| `char **feudc.flags`                                          | Removes a cpkg from your system                            |
-| `char **feudc.options`                                        | Updates cpkg specified package on your system              |
-| `feudc.catch_flags(char **flags, void (*function)(void))`     | Updates cpkg on your system and all cpkg packages          |
-| `feudc.catch_options(char **options, void (*function)(void))` | Updates cpkg on your system and all cpkg packages          |
+| Functions                                                     | Action                                     |
+| :------------------------------------------------------------ | :----------------------------------------- |
+| `feudc.capture(int argc, char** argv)`                        | Pass in argc and argv to be used by feudc  |
+| `char **feudc.flags`                                          | Passing flags you want to use into feudc   |
+| `char **feudc.options`                                        | Passing options you want to use into feudc |
+| `feudc.catch_flags(char **flags, void (*function)(void))`     | Catch flags and run function once found    |
+| `feudc.catch_options(char **options, void (*function)(void))` | Catch options and run function once found  |
 
 <br /> <br />
 

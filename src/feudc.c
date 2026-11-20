@@ -1,5 +1,4 @@
 #include "../include/feudc.h"
-#include <stdio.h>
 #include <string.h>
 
 int captured_argc = 0;

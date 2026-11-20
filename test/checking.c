@@ -17,7 +17,7 @@ int main(int argc, char **argv) {
   // Set flags that feudc will check for (when called to check for them)
   feudc.flags = (char *[]){"--hello", "-h", "--bye", "-b", NULL};
 
-  // Only supports void functions, int currently doesnt work.
+  // Only supports void functions, int functions don't work.
   feudc.catch_flags((char *[]){feudc.flags[0], feudc.flags[1], NULL},
                     print_hello);
 

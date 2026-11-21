@@ -30,6 +30,20 @@ void handle_argument_capture(int argc, char **argv) {
   return;
 }
 
+static int argv_contains(const char *target) {
+  if (target == NULL || captured_argv == NULL) {
+    return 0;
+  }
+
+  for (int i = 1; i < captured_argc; i++) {
+    if (captured_argv[i] != NULL && strcmp(captured_argv[i], target) == 0) {
+      return 1; // found
+    }
+  }
+
+  return 0; // not found
+}
+
 int compare(char *origin, char *checking_against, int count) {
   if (origin == NULL)
     return 1;
@@ -80,15 +94,25 @@ int handle_catch_options(char **options, void (*function)(void)) {
 }
 
 int handle_catch_oflag(struct feudc_type oflag, void (*function)(void)) {
-  if (oflag.oflags == NULL)
+  if (oflag.oflags == NULL || function == NULL || captured_argc < 2) {
     return 1;
-
-  for (int i = 0; oflag.oflags[i].option != NULL; i++) {
-    printf("option: %s\n", oflag.oflags[i].option);
-    printf("flag: %s\n", oflag.oflags[i].flag);
   }
 
-  return 0;
+  for (int i = 0;
+       oflag.oflags[i].option != NULL || oflag.oflags[i].flag != NULL; i++) {
+    const char *opt = oflag.oflags[i].option;
+    const char *flg = oflag.oflags[i].flag;
+
+    int opt_ok = (opt == NULL) ? 1 : argv_contains(opt);
+    int flg_ok = (flg == NULL) ? 1 : argv_contains(flg);
+
+    if ((opt != NULL || flg != NULL) && opt_ok && flg_ok) {
+      function();
+      return 0;
+    }
+  }
+
+  return 1;
 }
 
 feudc_type feudc = {

@@ -32,13 +32,18 @@ just install # You will be prompted for super user when needed
 
 ### feudc functions:
 
-| Functions                                                     | Action                                     |
-| :------------------------------------------------------------ | :----------------------------------------- |
-| `feudc.capture(int argc, char** argv)`                        | Pass in argc and argv to be used by feudc  |
-| `char **feudc.flags`                                          | Passing flags you want to use into feudc   |
-| `char **feudc.options`                                        | Passing options you want to use into feudc |
-| `feudc.catch_flags(char **flags, void (*function)(void))`     | Catch flags and run function once found    |
-| `feudc.catch_options(char **options, void (*function)(void))` | Catch options and run function once found  |
+| Functions                                                            | Action                                                 |
+| :------------------------------------------------------------------- | :----------------------------------------------------- |
+| `feudc.capture(int argc, char** argv)`                               | Pass in argc and argv to be used by feudc              |
+| `char **feudc.flags`                                                 | Passing flags you want to use into feudc               |
+| `char **feudc.options`                                               | Passing options you want to use into feudc             |
+| `feudc.catch_flags(char **flags, void (*function)(void))`            | Catch flags and run function once found                |
+| `feudc.catch_options(char **options, void (*function)(void))`        | Catch options and run function once found              |
+| `struct oflag list[] = {{char *, char *}, {NULL, NULL}}`             | Passing options and flags you want into an oflag       |
+| `feudc_type command = {.oflag = list}`                               | Create an oflag command to be passed and checked later |
+| `feudc.catch_oflags(struct feudc_type oflag, void (*function)(void)` | Catch options and flags in an oflag                    |
+
+More documentation on each section of feudc can be found here. [Feudc documentation](https://github.com/cpkg-dev/feudc.git)
 
 <br /> <br />
 

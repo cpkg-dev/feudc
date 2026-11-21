@@ -38,10 +38,11 @@ int main(int argc, char **argv) {
   struct oflag hello_list[] = {{"hello", "--now"}, {NULL, NULL}};
   struct oflag bye_list[] = {{"bye", "--now"}, {NULL, NULL}};
 
-  // Set full commands from list
+  // Set full oflags from list
   feudc_type hello_command = {.oflags = hello_list};
   feudc_type bye_command = {.oflags = bye_list};
 
+  // Catch oflags (if passed)
   feudc.catch_oflags(hello_command, print_hello);
   feudc.catch_oflags(bye_command, print_goodbye);
 

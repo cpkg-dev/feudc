@@ -56,7 +56,7 @@ int checking(char **checking_array, void (*function)(void)) {
 
 int handle_catch_flags(char **flags, void (*function)(void)) {
   if (function == NULL || flags == NULL || captured_argc < 2) {
-    return 0;
+    return 1;
   }
 
   if (checking(flags, function) != 0) {

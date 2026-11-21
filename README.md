@@ -43,7 +43,7 @@ just install # You will be prompted for super user when needed
 | `feudc_type command = {.oflag = list}`                               | Create an oflag command to be passed and checked later |
 | `feudc.catch_oflags(struct feudc_type oflag, void (*function)(void)` | Catch options and flags in an oflag                    |
 
-More documentation on each section of feudc can be found here. [Feudc documentation](https://github.com/cpkg-dev/feudc.git/blob/master/documentation/start.md)
+More documentation on each section of feudc can be found here. [Feudc documentation](https://github.com/cpkg-dev/feudc/blob/master/documentation/start.md)
 
 <br /> <br />
 

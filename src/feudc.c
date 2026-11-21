@@ -79,7 +79,14 @@ int handle_catch_options(char **options, void (*function)(void)) {
 }
 
 int handle_catch_oflag(struct feudc_type oflag, void (*function)(void)) {
-  printf("Hello this is a test!\n");
+  if (oflag.oflags == NULL)
+    return 1;
+
+  for (int i = 0; oflag.oflags[i].option != NULL; i++) {
+    printf("option: %s\n", oflag.oflags[i].option);
+    printf("flag: %s\n", oflag.oflags[i].flag);
+  }
+
   return 0;
 }
 

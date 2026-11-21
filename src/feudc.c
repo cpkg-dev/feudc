@@ -17,6 +17,7 @@
 */
 
 #include "../include/feudc.h"
+#include <stdio.h>
 #include <string.h>
 
 int captured_argc = 0;
@@ -77,10 +78,17 @@ int handle_catch_options(char **options, void (*function)(void)) {
   return 0;
 }
 
+int handle_catch_oflag(struct feudc_type oflag, void (*function)(void)) {
+  printf("Hello this is a test!\n");
+  return 0;
+}
+
 feudc_type feudc = {
     .capture = handle_argument_capture,
     .flags = NULL,
     .options = NULL,
+    .oflags = NULL,
     .catch_flags = handle_catch_flags,
     .catch_options = handle_catch_options,
+    .catch_oflags = handle_catch_oflag,
 };

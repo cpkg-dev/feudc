@@ -48,5 +48,7 @@ int main(int argc, char **argv) {
   printf("option: %s | flags: %s\n", bye_command.oflags[0].option,
          bye_command.oflags[0].flag);
 
+  feudc.catch_oflags(hello_command, print_hello);
+
   return 0;
 }

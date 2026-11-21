@@ -43,6 +43,8 @@ typedef struct feudc_type {
       char **flags,            // Catch an option specified in feudc.options and
       void (*function)(void)); // execute a function
 
+  int (*catch_oflags)(struct feudc_type oflag, void (*function)(void));
+
 } feudc_type;
 
 extern feudc_type feudc;

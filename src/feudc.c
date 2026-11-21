@@ -41,11 +41,10 @@ int compare(char *origin, char *checking_against, int count) {
   return 1;
 }
 
-int checking(char **checking_array, void (*function)(void)) {
+int checking(char **checking_array) {
   for (int i = 1; i < captured_argc; i++) {           // Go through argv
     for (int x = 0; checking_array[x] != NULL; x++) { // Stop at NULL terminator
       if (compare(checking_array[x], captured_argv[i], x) == 0) {
-        function();
         return 0;
       }
     }
@@ -59,10 +58,11 @@ int handle_catch_flags(char **flags, void (*function)(void)) {
     return 1;
   }
 
-  if (checking(flags, function) != 0) {
+  if (checking(flags) != 0) {
     return 1;
   }
 
+  function();
   return 0;
 }
 
@@ -71,10 +71,11 @@ int handle_catch_options(char **options, void (*function)(void)) {
     return 1;
   }
 
-  if (checking(options, function) != 0) {
+  if (checking(options) != 0) {
     return 1;
   }
 
+  function();
   return 0;
 }
 

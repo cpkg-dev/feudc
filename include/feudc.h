@@ -25,20 +25,11 @@ typedef struct feudc_type {
       int argc,
       char **argv); // capture the arguments passed so feudc can function
 
-  // set
+  // set flags and options
   char **flags;   // Set flags for feudc to look out for
   char **options; // Set options for feudc to look out for
 
-  // oflags (option flags)
-  struct oflags {
-    char *option;
-    char *flag;
-  } *oflags;
-
-  // vflags (value "options" flags)
-  char **vflags;
-
-  // catch
+  // catch flags and options
   int (*catch_flags)(char **flags, // Catch a flag specifed in feudc.flags
                      void (*function)(void)); // execute a function
 
@@ -46,8 +37,16 @@ typedef struct feudc_type {
       char **flags,            // Catch an option specified in feudc.options and
       void (*function)(void)); // execute a function
 
+  // oflags (option flags)
+  char *oflags[3];
+
+  void (*set_oflags)(struct feudc_type *feud_varient, const char *option,
+                     const char *flag);
+
   int (*catch_oflags)(struct feudc_type oflag, void (*function)(void));
 
+  // vflags (value "options" flags)
+  char **vflags;
   int (*catch_vflags)(char *vflag, void (*function)(char *));
 
 } feudc_type;

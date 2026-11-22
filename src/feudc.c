@@ -57,13 +57,17 @@ int handle_catch_options(char **options, void (*function)(void)) {
   return 0;
 }
 
-int handle_catch_oflag(struct feudc_type oflag, void (*function)(void)) {
-  if (oflag.oflags == NULL || function == NULL || captured_argc < 2) {
-    return 1;
-  }
+void handle_set_oflags(struct feudc_type *feudc_varient, const char *option,
+                       const char *flag) {
+  feudc_varient->oflags[0] = (char *)option;
+  feudc_varient->oflags[1] = (char *)flag;
+  feudc_varient->oflags[2] = NULL;
+}
 
+int handle_catch_oflag(struct feudc_type feudc_varient,
+                       void (*function)(void)) {
   function();
-  return 1;
+  return 0;
 }
 
 int handle_catch_vflags(char *vflag, void (*function)(char *)) {
@@ -73,11 +77,18 @@ int handle_catch_vflags(char *vflag, void (*function)(char *)) {
 
 feudc_type feudc = {
     .capture = handle_argument_capture,
+
     .flags = NULL,
     .options = NULL,
-    .oflags = NULL,
+
     .catch_flags = handle_catch_flags,
     .catch_options = handle_catch_options,
+
+    .oflags = NULL,
+    .set_oflags = handle_set_oflags,
     .catch_oflags = handle_catch_oflag,
+
+    .vflags = NULL,
     .catch_vflags = handle_catch_vflags,
+
 };

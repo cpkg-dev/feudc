@@ -18,6 +18,7 @@
 
 #include "../include/feudc.h"
 #include <stdio.h>
+#include <threads.h>
 
 void print_hello() {
   printf("Hello!\n");
@@ -35,16 +36,18 @@ int main(int argc, char **argv) {
   // Set up a oflag (option flag)
 
   // Set the option and its flags
-  struct oflags hello_list[] = {{"hello", "--now"}, {NULL, NULL}};
-  struct oflags bye_list[] = {{"bye", "--now"}, {NULL, NULL}};
+  struct feudc_type hello_command = {.oflags = 0};
+  feudc.set_oflags(&hello_command, "hello", "--now");
+  // hello_command.oflags = (char *[]){"hello", "--now", NULL};
+
+  // struct feudc_type bye_command;
+  // bye_command.oflags = (char *[]){"bye", "--now", NULL};
 
   // Set full oflags from list
-  feudc_type hello_command = {.oflags = hello_list};
-  feudc_type bye_command = {.oflags = bye_list};
 
   // Catch oflags (if passed)
   feudc.catch_oflags(hello_command, print_hello);
-  feudc.catch_oflags(bye_command, print_goodbye);
+  // feudc.catch_oflags(bye_command, print_goodbye);
 
   return 0;
 }

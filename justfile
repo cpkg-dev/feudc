@@ -3,7 +3,7 @@ alias clean := clean-up
 
 build:
     mkdir -p build/
-    clang -shared -fPIC -o build/feudc.a src/feudc.c
+    clang -shared -fPIC -o build/feudc.a src/feudc.c src/compare.c
 
     clang -O2 -Wall test/checking_flags.c build/feudc.a -o build/checking_flags
     clang -O2 -Wall test/checking_options.c build/feudc.a -o build/checking_options

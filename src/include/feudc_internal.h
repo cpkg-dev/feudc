@@ -3,7 +3,7 @@
 
 int compare(char *origin, char *check_against);
 
-int check_array(char **array);
+int check_array(char **array, int count_max);
 
 extern int captured_argc;
 extern char **captured_argv;

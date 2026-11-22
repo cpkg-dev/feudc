@@ -35,7 +35,7 @@ int handle_catch_flags(char **flags, void (*function)(void)) {
     return 1;
   }
 
-  if (check_array(flags) != 0) {
+  if (check_array(flags, captured_argc) != 0) {
     return 1;
   }
 
@@ -48,7 +48,7 @@ int handle_catch_options(char **options, void (*function)(void)) {
     return 1;
   }
 
-  if (check_array(options) != 0) {
+  if (check_array(options, captured_argc) != 0) {
     return 1;
   }
 

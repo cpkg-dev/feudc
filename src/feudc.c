@@ -17,6 +17,7 @@
 */
 
 #include "../include/feudc.h"
+#include "include/feudc_internal.h"
 #include <string.h>
 
 int captured_argc = 0;
@@ -29,35 +30,12 @@ void handle_argument_capture(int argc, char **argv) {
   return;
 }
 
-int compare(char *origin, char *checking_against) {
-  if (origin == NULL)
-    return 1;
-
-  if (strcmp(origin, checking_against) == 0) {
-    return 0;
-  }
-
-  return 1;
-}
-
-int checking(char **checking_array) {
-  for (int i = 1; i < captured_argc; i++) {           // Go through argv
-    for (int x = 0; checking_array[x] != NULL; x++) { // Stop at NULL terminator
-      if (compare(checking_array[x], captured_argv[i]) == 0) {
-        return 0;
-      }
-    }
-  }
-
-  return 1;
-}
-
 int handle_catch_flags(char **flags, void (*function)(void)) {
   if (function == NULL || flags == NULL || captured_argc < 2) {
     return 1;
   }
 
-  if (checking(flags) != 0) {
+  if (check_array(flags) != 0) {
     return 1;
   }
 
@@ -70,7 +48,7 @@ int handle_catch_options(char **options, void (*function)(void)) {
     return 1;
   }
 
-  if (checking(options) != 0) {
+  if (check_array(options) != 0) {
     return 1;
   }
 

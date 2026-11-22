@@ -33,6 +33,11 @@ int main(int argc, char **argv) {
   feudc.capture(argc, argv); // Unmodified
 
   // Set up a vflag (value "option" flag)
+  feudc.vflags = (char *[]){"hello", "bye", NULL};
+
+  // Value taken from cli argument will be passed into function
+  feudc.catch_vflags(feudc.vflags[0], (void *)(print_hello));
+  feudc.catch_vflags(feudc.vflags[1], (void *)(print_goodbye));
 
   return 0;
 }

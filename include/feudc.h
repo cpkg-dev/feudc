@@ -30,10 +30,14 @@ typedef struct feudc_type {
   char **options; // Set options for feudc to look out for
 
   // oflags (option flags)
-  struct oflag {
+  struct oflags {
     char *option;
     char *flag;
   } *oflags;
+
+  // vflags (value "options" flags)
+  struct vflags {
+  } *vflags;
 
   // catch
   int (*catch_flags)(char **flags, // Catch a flag specifed in feudc.flags

@@ -8,28 +8,29 @@ build:
     clang -O2 -Wall test/checking_flags.c build/feudc.a -o build/checking_flags
     clang -O2 -Wall test/checking_options.c build/feudc.a -o build/checking_options
     clang -O2 -Wall test/checking_options_and_flags.c build/feudc.a -o build/checking_options_and_flags
+    clang -O2 -Wall test/checking_for_values.c build/feudc.a -o build/checking_for_values
 
-test-hello-flag:
+test-flag:
     # ./build/checking -h
     ./build/checking_flags --hello
-
-test-bye-flag:
-    # ./build/checking -b
     ./build/checking_flags --bye
 
-test-hello:
-    ./build/checking_options --hello
+test-option:
+    ./build/checking_options hello
+    ./build/checking_options bye
 
-test-bye:
-    ./build/checking_options --bye
-
-test-hello-all:
+test-oflag:
     ./build/checking_options_and_flags hello --now
-
-test-bye-all:
     ./build/checking_options_and_flags bye --now
-    
-test-all: test-hello-flag test-bye-flag test-hello test-bye test-hello-all test-bye-all
+
+test-voption:
+    ./build/checking_for_values hello="Noticxs"
+    ./build/checking_for_values hello "Noticxs"
+     
+    ./build/checking_for_values bye="Noticxs"
+    ./build/checking_for_values bye "Noticxs"
+
+test-all: test-flag test-option test-oflag test-voption
 
 clean-up:
     rm -r build/

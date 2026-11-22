@@ -35,8 +35,8 @@ int main(int argc, char **argv) {
   // Set up a oflag (option flag)
 
   // Set the option and its flags
-  struct oflag hello_list[] = {{"hello", "--now"}, {NULL, NULL}};
-  struct oflag bye_list[] = {{"bye", "--now"}, {NULL, NULL}};
+  struct oflags hello_list[] = {{"hello", "--now"}, {NULL, NULL}};
+  struct oflags bye_list[] = {{"bye", "--now"}, {NULL, NULL}};
 
   // Set full oflags from list
   feudc_type hello_command = {.oflags = hello_list};

@@ -18,6 +18,7 @@
 
 #include "../include/feudc.h"
 #include "include/feudc_internal.h"
+#include <stdio.h>
 #include <string.h>
 
 int captured_argc = 0;
@@ -61,12 +62,7 @@ int handle_catch_oflag(struct feudc_type oflag, void (*function)(void)) {
     return 1;
   }
 
-  for (int i = 0;
-       oflag.oflags[i].option != NULL || oflag.oflags[i].flag != NULL; i++) {
-
-    function();
-  }
-
+  function();
   return 1;
 }
 

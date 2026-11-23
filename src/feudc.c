@@ -95,8 +95,14 @@ void handle_set_vflags(struct feudc_type *feudc_varient, const char *option) {
   feudc_varient->vflags[1] = NULL;
 }
 
-int handle_catch_vflags(struct feudc_type vflag, void (*function)(char *)) {
-  function(vflag.vflags[0]);
+int handle_catch_vflags(struct feudc_type feudc_varient,
+                        void (*function)(char *)) {
+  if (feudc_varient.vflags[0] == NULL || captured_argv == NULL ||
+      captured_argc < 2) {
+    return 1;
+  }
+
+  function(feudc_varient.vflags[0]);
   return 0;
 }
 

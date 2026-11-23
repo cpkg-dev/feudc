@@ -24,11 +24,11 @@ test-oflag:
     ./build/checking_options_and_flags bye --now
 
 test-voption:
-    ./build/checking_for_values hello="Noticxs"
-    ./build/checking_for_values hello "Noticxs"
+    ./build/checking_for_values hello="cpkg-team"
+    ./build/checking_for_values hello "cpkg-team"
      
-    ./build/checking_for_values bye="Noticxs"
-    ./build/checking_for_values bye "Noticxs"
+    ./build/checking_for_values bye="cpkg-team"
+    ./build/checking_for_values bye "cpkg-team"
 
 test-all: test-flag test-option test-oflag test-voption
 

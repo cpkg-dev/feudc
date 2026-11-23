@@ -115,6 +115,9 @@ int handle_catch_vflags(struct feudc_type feudc_varient,
       if (find("=", captured_argv[i + 2]) == 0) {
         passing_variable = captured_argv[i + 3];
         break;
+      } else {
+        passing_variable = captured_argv[i + 2];
+        break;
       }
     }
   }

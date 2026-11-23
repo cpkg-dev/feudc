@@ -18,7 +18,6 @@
 
 #include "../include/feudc.h"
 #include "include/feudc_internal.h"
-#include <stdio.h>
 #include <string.h>
 
 // Store unmodified argc and argv

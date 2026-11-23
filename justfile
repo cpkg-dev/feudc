@@ -36,6 +36,7 @@ install: build
     sudo install -m 0644 build/libfeudc.a /usr/lib/
 
 remove:
+    echo "Uninstalling feudc"
     sudo rm /usr/include/feudc.h
     sudo rm /usr/lib/libfeudc.a
     

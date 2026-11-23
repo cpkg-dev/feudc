@@ -18,6 +18,7 @@
 
 #include "../include/feudc.h"
 #include "include/feudc_internal.h"
+#include <stdio.h>
 #include <string.h>
 
 // Store unmodified argc and argv
@@ -102,7 +103,33 @@ int handle_catch_vflags(struct feudc_type feudc_varient,
     return 1;
   }
 
-  function(feudc_varient.vflags[0]);
+  /* check for these cases
+   *
+   * option="string"
+   * option=string
+   *
+   * option = "string"
+   * option = string
+   */
+
+  char *passing_variable = NULL;
+
+  for (int i = 0; i < captured_argc; i++) {
+    if (captured_argv[i + 1] == NULL)
+      return 1;
+
+    if (compare(feudc_varient.vflags[0], captured_argv[i + 1]) == 0) {
+      passing_variable = feudc_varient.vflags[0];
+
+      // find = in captured_argv
+      if (find("=", captured_argv[i + 1]) == 0) {
+        break;
+      }
+    }
+    // printf("%s:%s\n", captured_argv[i + 1], feudc_varient.vflags[0]);
+  }
+
+  function(passing_variable);
   return 0;
 }
 

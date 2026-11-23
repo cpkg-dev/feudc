@@ -20,6 +20,7 @@
 #include "include/feudc_internal.h"
 #include <string.h>
 
+// Store unmodified argc and argv
 int captured_argc = 0;
 char **captured_argv = NULL;
 
@@ -30,6 +31,7 @@ void handle_argument_capture(int argc, char **argv) {
   return;
 }
 
+// Catch set flags in feudc.flags
 int handle_catch_flags(char **flags, void (*function)(void)) {
   if (function == NULL || flags == NULL || captured_argc < 2) {
     return 1;
@@ -43,6 +45,7 @@ int handle_catch_flags(char **flags, void (*function)(void)) {
   return 0;
 }
 
+// Catch set options in feudc.options
 int handle_catch_options(char **options, void (*function)(void)) {
   if (function == NULL || options == NULL || captured_argc < 2) {
     return 1;
@@ -56,12 +59,14 @@ int handle_catch_options(char **options, void (*function)(void)) {
   return 0;
 }
 
+// Working with oflags
 void handle_set_oflags(struct feudc_type *feudc_varient, const char *option,
                        const char *flag) {
   feudc_varient->oflags[0] = (char *)option;
   feudc_varient->oflags[1] = (char *)flag;
   feudc_varient->oflags[2] = NULL;
 }
+
 int handle_catch_oflag(struct feudc_type feudc_varient,
                        void (*function)(void)) {
   if (feudc_varient.oflags[0] == NULL || feudc_varient.oflags[1] == NULL ||
@@ -84,6 +89,7 @@ int handle_catch_oflag(struct feudc_type feudc_varient,
   return 1;
 }
 
+// Working with vflags
 void handle_set_vflags(struct feudc_type *feudc_varient, const char *option) {
   feudc_varient->vflags[0] = (char *)option;
   feudc_varient->vflags[1] = NULL;
@@ -94,6 +100,7 @@ int handle_catch_vflags(struct feudc_type vflag, void (*function)(char *)) {
   return 0;
 }
 
+// Default values for feudc
 feudc_type feudc = {
     .capture = handle_argument_capture,
 

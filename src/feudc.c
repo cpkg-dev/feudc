@@ -103,11 +103,6 @@ int handle_catch_vflags(struct feudc_type feudc_varient,
     return 1;
   }
 
-  /* check for these cases
-   * option = "string"
-   * option = string
-   */
-
   char *passing_variable = NULL;
 
   for (int i = 0; i < captured_argc; i++) {
@@ -123,7 +118,6 @@ int handle_catch_vflags(struct feudc_type feudc_varient,
         break;
       }
     }
-    // printf("%s:%s\n", captured_argv[i + 1], feudc_varient.vflags[0]);
   }
 
   function(passing_variable);

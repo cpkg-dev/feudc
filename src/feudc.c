@@ -104,10 +104,6 @@ int handle_catch_vflags(struct feudc_type feudc_varient,
   }
 
   /* check for these cases
-   *
-   * option="string"
-   * option=string
-   *
    * option = "string"
    * option = string
    */

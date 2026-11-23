@@ -38,16 +38,13 @@ int main(int argc, char **argv) {
   // Set the option and its flags
   struct feudc_type hello_command = {.oflags = 0};
   feudc.set_oflags(&hello_command, "hello", "--now");
-  // hello_command.oflags = (char *[]){"hello", "--now", NULL};
 
-  // struct feudc_type bye_command;
-  // bye_command.oflags = (char *[]){"bye", "--now", NULL};
-
-  // Set full oflags from list
+  struct feudc_type goodbye_command = {.oflags = 0};
+  feudc.set_oflags(&goodbye_command, "bye", "--now");
 
   // Catch oflags (if passed)
   feudc.catch_oflags(hello_command, print_hello);
-  // feudc.catch_oflags(bye_command, print_goodbye);
+  feudc.catch_oflags(goodbye_command, print_goodbye);
 
   return 0;
 }

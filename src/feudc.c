@@ -66,8 +66,24 @@ void handle_set_oflags(struct feudc_type *feudc_varient, const char *option,
 
 int handle_catch_oflag(struct feudc_type feudc_varient,
                        void (*function)(void)) {
-  function();
-  return 0;
+  if (feudc_varient.oflags[0] == NULL || feudc_varient.oflags[1] == NULL ||
+      captured_argv == NULL || captured_argc < 2) {
+    return 1;
+  }
+
+  for (int i = 1; i + 1 < captured_argc; i++) {
+    if (captured_argv[i] == NULL || captured_argv[i + 1] == NULL) {
+      continue;
+    }
+
+    if (compare(captured_argv[i], feudc_varient.oflags[0]) == 0 &&
+        compare(captured_argv[i + 1], feudc_varient.oflags[1]) == 0) {
+      function();
+      return 0;
+    }
+  }
+
+  return 1;
 }
 
 int handle_catch_vflags(char *vflag, void (*function)(char *)) {

@@ -122,7 +122,8 @@ int handle_catch_vflags(struct feudc_type feudc_varient,
       passing_variable = feudc_varient.vflags[0];
 
       // find = in captured_argv
-      if (find("=", captured_argv[i + 1]) == 0) {
+      if (find("=", captured_argv[i + 2]) == 0) {
+        passing_variable = captured_argv[i + 3];
         break;
       }
     }

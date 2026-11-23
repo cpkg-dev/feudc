@@ -46,8 +46,10 @@ typedef struct feudc_type {
   int (*catch_oflags)(struct feudc_type oflag, void (*function)(void));
 
   // vflags (value "options" flags)
-  char **vflags;
-  int (*catch_vflags)(char *vflag, void (*function)(char *));
+  char *vflags[2];
+  void (*set_vflags)(struct feudc_type *feud_varient, const char *option);
+
+  int (*catch_vflags)(struct feudc_type vflag, void (*function)(char *));
 
 } feudc_type;
 

@@ -18,7 +18,6 @@
 
 #include "../include/feudc.h"
 #include "include/feudc_internal.h"
-#include <stdio.h>
 #include <string.h>
 
 int captured_argc = 0;
@@ -63,7 +62,6 @@ void handle_set_oflags(struct feudc_type *feudc_varient, const char *option,
   feudc_varient->oflags[1] = (char *)flag;
   feudc_varient->oflags[2] = NULL;
 }
-
 int handle_catch_oflag(struct feudc_type feudc_varient,
                        void (*function)(void)) {
   if (feudc_varient.oflags[0] == NULL || feudc_varient.oflags[1] == NULL ||
@@ -86,8 +84,13 @@ int handle_catch_oflag(struct feudc_type feudc_varient,
   return 1;
 }
 
-int handle_catch_vflags(char *vflag, void (*function)(char *)) {
-  function(vflag);
+void handle_set_vflags(struct feudc_type *feudc_varient, const char *option) {
+  feudc_varient->vflags[0] = (char *)option;
+  feudc_varient->vflags[1] = NULL;
+}
+
+int handle_catch_vflags(struct feudc_type vflag, void (*function)(char *)) {
+  function(vflag.vflags[0]);
   return 0;
 }
 
@@ -105,6 +108,7 @@ feudc_type feudc = {
     .catch_oflags = handle_catch_oflag,
 
     .vflags = NULL,
+    .set_vflags = handle_set_vflags,
     .catch_vflags = handle_catch_vflags,
 
 };

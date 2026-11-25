@@ -40,7 +40,7 @@ $(BUILD)/%.o: $(SRC)/%.c
 $(STATIC_LIB): $(OBJECTS)
 	$(AR) rcs $@ $^
 
-install: build man
+install: build
 	$(INSTALL) -d $(DESTDIR)$(LIB_DIR)
 	$(INSTALL) -d $(DESTDIR)$(INCLUDE_DIR)
 	$(INSTALL) -d $(DESTDIR)$(LICENSE_DIR)

@@ -21,9 +21,15 @@ LICENSE_DIR ?= $(DATAROOTDIR)/licenses/feudc
 INSTALL      := install
 INSTALL_DATA := $(INSTALL) -m 644
 
-.PHONY: all build install remove clean
+MAN3_DIR ?= $(PREFIX)/share/man/man3
+MANPAGE  := man/feudc.3
+
+.PHONY: all man build install remove clean
 
 all: build
+
+man:
+	pandoc -s -t man man/feudc.3.md -o $(MANPAGE)
 
 build: $(STATIC_LIB)
 
@@ -34,18 +40,23 @@ $(BUILD)/%.o: $(SRC)/%.c
 $(STATIC_LIB): $(OBJECTS)
 	$(AR) rcs $@ $^
 
-install: build
+install: build man
 	$(INSTALL) -d $(DESTDIR)$(LIB_DIR)
 	$(INSTALL) -d $(DESTDIR)$(INCLUDE_DIR)
 	$(INSTALL) -d $(DESTDIR)$(LICENSE_DIR)
 	$(INSTALL_DATA) $(STATIC_LIB) $(DESTDIR)$(LIB_DIR)/$(TARGET)
 	$(INSTALL_DATA) $(HEADER) $(DESTDIR)$(INCLUDE_DIR)/feudc.h
 	$(INSTALL_DATA) LICENSE $(DESTDIR)$(LICENSE_DIR)/LICENSE
+	$(INSTALL) -d $(DESTDIR)$(MAN3_DIR)
+	$(INSTALL_DATA) $(MANPAGE) $(DESTDIR)$(MAN3_DIR)/feudc.3
+
 
 remove:
 	rm -f $(DESTDIR)$(LIB_DIR)/$(TARGET)
 	rm -f $(DESTDIR)$(INCLUDE_DIR)/feudc.h
 	rm -rf $(DESTDIR)$(LICENSE_DIR)
+	rm -f $(DESTDIR)$(MAN3_DIR)/feudc.3
+
 
 clean:
 	rm -rf $(BUILD)

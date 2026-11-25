@@ -17,7 +17,7 @@ You need:
 
 #### Building and installing using Just:
 
-```bash
+```sh
 # Clone the repository
 git clone https://github.com/cpkg-dev/feudc.git
 cd feudc
@@ -26,11 +26,29 @@ cd feudc
 just build
 
 # Install feudc on your system
-# Run as superuser with sudo, doas, etc
+# Running as superuser with sudo, doas, etc
 sudo just install
 
 # You can remove it the same way
 sudo just remove
+```
+
+#### Install with Make:
+
+```sh
+# Clone the repository
+git clone https://github.com/cpkg-dev/feudc.git
+cd feudc
+
+# Build feudc
+make build
+
+# Install feudc on your system
+# Running as superuser with sudo, doas, etc
+sudo make install
+
+# Uninstall with superuser
+sudo make remove
 ```
 
 ### feudc functions:

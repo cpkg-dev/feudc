@@ -50,4 +50,4 @@ feudc.capture(argc, argv);
 return 0;
 ```
 
-Next we will see how to set flags for feudc to look for to execute a selected function. [Next Page](/documentation/setting_catching_flags.md)
+Next we will see how to set flags for feudc to look for to execute a selected function. [Next Page](/documentation/feudc_flags.md)

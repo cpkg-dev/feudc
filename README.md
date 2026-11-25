@@ -33,7 +33,7 @@ sudo just install
 sudo just remove
 ```
 
-#### Install with Make:
+#### Building and installing with Make:
 
 ```sh
 # Clone the repository
@@ -73,7 +73,7 @@ sudo make remove
 | `feudc.set_vflags(feudc_type *feudc_varient, char *option);` | Set a feudc value "option" flag (the prefered way)         |
 | `feudc.catch_vflags(command, void (*function)(char *));`     | Passing oflag you want to use into feudc to be captured    |
 
-More documentation on each section of feudc can be found here. [feudc documentation](https://github.com/cpkg-dev/feudc/blob/master/documentation/start.md)
+More documentation on each section of feudc can be found here. [feudc documentation](https://github.com/cpkg-dev/feudc/blob/master/documentation/docs.md)
 
 <br /> <br />
 

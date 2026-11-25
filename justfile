@@ -4,7 +4,7 @@ alias clean := clean-up
 build:
     echo "Building feudc"
     mkdir -p build/
-    clang -shared -fPIC -o build/libfeudc.a src/feudc.c src/compare.c src/find.c
+    clang -shared -O2 -fPIC -o build/libfeudc.a src/feudc.c src/compare.c src/find.c
 
 build-tests:
     clang -O2 -Wall test/checking_flags.c build/libfeudc.a -o build/checking_flags

@@ -27,21 +27,33 @@ just build
 
 # Install feudc on your system
 # Run as superuser with sudo, doas, etc
-just install # You will be prompted for super user when needed
+sudo just install
+
+# You can remove it the same way
+sudo just remove
 ```
 
 ### feudc functions:
 
-| Functions                                                            | Action                                                 |
-| :------------------------------------------------------------------- | :----------------------------------------------------- |
-| `feudc.capture(int argc, char** argv)`                               | Pass in argc and argv to be used by feudc              |
-| `char **feudc.flags`                                                 | Passing flags you want to use into feudc               |
-| `char **feudc.options`                                               | Passing options you want to use into feudc             |
-| `feudc.catch_flags(char **flags, void (*function)(void))`            | Catch flags and run function once found                |
-| `feudc.catch_options(char **options, void (*function)(void))`        | Catch options and run function once found              |
-| `struct oflag list[] = {{char *, char *}, {NULL, NULL}}`             | Passing options and flags you want into an oflag       |
-| `feudc_type command = {.oflag = list}`                               | Create an oflag command to be passed and checked later |
-| `feudc.catch_oflags(struct feudc_type oflag, void (*function)(void)` | Catch options and flags in an oflag                    |
+| Functions (default)                               | Actions                                          |
+| :------------------------------------------------ | :----------------------------------------------- |
+| `feudc.capture(int argc, char** argv);`           | Pass in argc and argv to be used by feudc        |
+| `feudc.flags = (char *[]){};`                     | Passing flags you want to use into feudc         |
+| `feudc.options = (char *[]){};`                   | Passing options you want to use into feudc       |
+| `feudc.catch_flags(char **flags, void *function)` | Pass flags for to activate function into feudc   |
+| `feudc.catch_flags(char **flags, void *function)` | Pass options for to activate function into feudc |
+
+| Functions (oflags)                                                       | Actions                                                 |
+| :----------------------------------------------------------------------- | :------------------------------------------------------ |
+| `struct feudc_type command = {.oflags = 0};`                             | A feudc option flag, allows options to have flags       |
+| `feudc.set_oflags(feudc_type *feudc_varient, char *option, char *flag);` | Set a feudc option flag (the prefered way)              |
+| `feudc.catch_oflags(command, void *function);`                           | Passing oflag you want to use into feudc to be captured |
+
+| Functions (vflags)                                           | Actions                                                    |
+| :----------------------------------------------------------- | :--------------------------------------------------------- |
+| `struct feudc_type command = {.vflags = 0}`;                 | A feudc value "option" flag, allows options to have values |
+| `feudc.set_vflags(feudc_type *feudc_varient, char *option);` | Set a feudc value "option" flag (the prefered way)         |
+| `feudc.catch_vflags(command, void (*function)(char *));`     | Passing oflag you want to use into feudc to be captured    |
 
 More documentation on each section of feudc can be found here. [feudc documentation](https://github.com/cpkg-dev/feudc/blob/master/documentation/start.md)
 

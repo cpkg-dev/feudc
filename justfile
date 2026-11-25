@@ -32,14 +32,13 @@ test-all: build-tests test-flag test-option test-oflag test-voption
 
 install: build
     echo "Installing feudc"
-    sudo cp include/feudc.h /usr/include/feudc.h
-    sudo install -m 0644 build/libfeudc.a /usr/lib/
+    cp include/feudc.h /usr/include/feudc.h
+    install -m 0644 build/libfeudc.a /usr/lib/
 
 remove:
     echo "Uninstalling feudc"
-    sudo rm /usr/include/feudc.h
-    sudo rm /usr/lib/libfeudc.a
-    
+    rm /usr/include/feudc.h
+    rm /usr/lib/libfeudc.a
 
 clean-up:
     rm -r build/

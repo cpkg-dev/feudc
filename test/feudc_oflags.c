@@ -18,7 +18,6 @@
 
 #include "../include/feudc.h"
 #include <stdio.h>
-#include <threads.h>
 
 void print_hello() {
   printf("Hello!\n");

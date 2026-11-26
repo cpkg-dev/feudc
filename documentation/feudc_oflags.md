@@ -16,6 +16,10 @@ void print_hello() {
 int main(int argc, char **argv) {
     feudc.capture(argc, argv);
 
+    struct feudc_type hello_command = {.oflags = 0};
+    feudc.set_oflags(&hello_command, "hello", "--now");
+
+    feudc.catch_oflags(hello_command, print_hello);
     return 0;
 }
 ```

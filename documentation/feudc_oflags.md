@@ -67,4 +67,4 @@ When you run it you should get this output:
 Hello, User!
 ```
 
-Next up we'll see how to set some oflags for feudc. [Next Page](/documentation/feudc_oflags.md)
+Next up we'll see how to set some vflags for feudc. [Next Page](/documentation/feudc_vflags.md)

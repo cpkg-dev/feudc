@@ -24,6 +24,32 @@ int main(int argc, char **argv) {
 }
 ```
 
+Just like before we will only go through the new lines which were added/changed, step by step.
+
+1. Line 1: This line makes a command (feudc varient) to store your oflags in, this is done like this so if you have multiple oflags they can do seperate things.
+
+```c
+struct feudc_type hello_command = {.oflags = 0};
+```
+
+We initally set the oflags to `0` to allow us to set up to 2 values in the next line.
+
+2. Line 2: This function allows you to bind your option and flag to your new feudc instance.
+
+```c
+feudc.set_oflags(&hello_command, "hello", "--now");
+```
+
+Here we set the `command` (feudc varient), the `option` and the `flag`.
+
+3. Line 3: The next line catches the oflag if seen in our `captured argv`.
+
+```c
+feudc.catch_oflags(hello_command, print_hello);
+```
+
+In this function you specify the `command` (feudc varient) and the function you want to run if it is found.
+
 ### Compile time
 
 Now compile your example program like this:

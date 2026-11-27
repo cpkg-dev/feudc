@@ -9,29 +9,11 @@ currently you need to install feudc.
 
 You need:
 
-- A C compiler (We reccomend clang as it's the compiler we use during development)
-- just
-- A Linux System (Other UNIX or UNIX-like systems haven't been tested currently but should be fully working)
+- A C compiler (clang, gcc, cc)
+- Make
+- A Linux System (Other UNIX or UNIX-like systems haven't been tested currently but should be fully working, adapt install locations in `Makefile` if not)
 
 ### Building from source:
-
-#### Building and installing using Just:
-
-```sh
-# Clone the repository
-git clone https://github.com/cpkg-dev/feudc.git
-cd feudc
-
-# Build feudc
-just build
-
-# Install feudc on your system
-# Running as superuser with sudo, doas, etc
-sudo just install
-
-# You can remove it the same way
-sudo just remove
-```
 
 #### Building and installing with Make:
 

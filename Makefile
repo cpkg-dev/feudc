@@ -1,6 +1,15 @@
-CC       := clang
+detect_tool = $(firstword $(foreach tool,$(1),$(if $(shell command -v $(tool) 2>/dev/null),$(tool))))
+
+ifeq ($(origin CC),default)
+  CC := $(call detect_tool,clang gcc cc)
+  ifeq ($(CC),)
+    $(error No C compiler found. Install clang or gcc, or set CC=...)
+  endif
+endif
+
+
 AR       := ar
-CFLAGS   := -O2 -Wall -fPIC
+CFLAGS   ?= -O2 -Wall -fPIC
 
 SRC      := src
 BUILD    := build
@@ -24,7 +33,7 @@ INSTALL_DATA := $(INSTALL) -m 644
 MAN3_DIR ?= $(PREFIX)/share/man/man3
 MANPAGE  := man/feudc.3
 
-.PHONY: all man build install remove clean
+.PHONY: all build install remove clean man
 
 all: build
 

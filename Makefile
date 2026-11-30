@@ -20,7 +20,7 @@ TARGET   := libfeudc.a
 STATIC_LIB := $(BUILD)/$(TARGET)
 HEADER   := include/feudc.h
 
-PREFIX      ?= /usr
+PREFIX      ?= /usr/local
 EXEC_PREFIX ?= $(PREFIX)
 LIB_DIR     ?= $(EXEC_PREFIX)/lib
 INCLUDE_DIR ?= $(PREFIX)/include

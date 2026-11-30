@@ -32,12 +32,12 @@ void handle_argument_capture(int argc, char **argv) {
 }
 
 // Catch set flags in feudc.flags
-int handle_catch_flags(char **flags, void (*function)(void)) {
-  if (function == NULL || flags == NULL || captured_argc < 2) {
+int handle_catch_flags(feudc_flags flags, void (*function)(void)) {
+  if (function == NULL || flags.flags == NULL || captured_argc < 2) {
     return 1;
   }
 
-  if (check_array(flags, captured_argc) != 0) {
+  if (check_array(flags.flags, captured_argc) != 0) {
     return 1;
   }
 
@@ -130,7 +130,6 @@ int handle_catch_vflags(struct feudc_type feudc_varient,
 feudc_type feudc = {
     .capture = handle_argument_capture,
 
-    .flags = NULL,
     .options = NULL,
 
     .catch_flags = handle_catch_flags,

@@ -19,18 +19,21 @@
 #ifndef FEUDC_H
 #define FEUDC_H
 
+typedef struct {
+  char **flags;
+} feudc_flags;
+
 typedef struct feudc_type {
   // capture
   void (*capture)(
       int argc,
       char **argv); // capture the arguments passed so feudc can function
 
-  // set flags and options
-  char **flags;   // Set flags for feudc to look out for
+  feudc_flags flags;
   char **options; // Set options for feudc to look out for
 
   // catch flags and options
-  int (*catch_flags)(char **flags, // Catch a flag specifed in feudc.flags
+  int (*catch_flags)(feudc_flags flags, // Catch a flag specifed in feudc.flags
                      void (*function)(void)); // execute a function
 
   int (*catch_options)(

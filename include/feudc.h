@@ -57,6 +57,8 @@ typedef struct feudc_type {
 
 } feudc_type;
 
+#define END NULL /* The same as NULL, used on the end of char *[] */
+
 extern feudc_type feudc;
 
 #endif // FEUDC_H

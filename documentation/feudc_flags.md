@@ -16,8 +16,13 @@ void print_hello() {
 int main(int argc, char **argv) {
     feudc.capture(argc, argv);
 
-    feudc.flags = (char *[]){"--hello", "-h", NULL};
-    feudc.catch_flags((char *[]){feudc.flags[0], feudc.flags[1], NULL}, print_hello);
+    feudc_flag hello_flags = {
+        .flag = "hello",
+        .enable_short = true,
+        .enable_long = true,
+    };
+
+    feudc.catch_flags(hello_flags, print_hello);
 
     return 0;
 }
@@ -54,31 +59,25 @@ feudc.cpature(argc, argv);
 Here is the full line:
 
 ```c
-feudc.flags = (char *[]){"--hello", "-h", NULL};
+feudc_flag hello_flags = {
+    .flag = "hello",
+    .enable_short = true,
+    .enable_long = true,
+};
 ```
 
-Now first the function itself, the function is an array of string literals, this means that all the values passed into it need to be `char *` or a `char []` with a set size.
+Now first the function itself, the function struct that a range of flags, 1 string literal (which is the flag), and 2 boolean values, 1 for enabling long mode (the full flag as "--{flag}") and 1 to enable short mode (which uses the first character of the flag "-{flag[0]}")
 
-The End of the line has a `NULL` pointer, this tells feudc that this is the end of the list of flags, without this feudc may segfault or return 1 when capturing these flags later on.
-
-We put the line as `(char *[])` to specifiy the values being loaded into the feudc.flags array is a array of string literals and not just a singlular string literal.
-
-The curly braces `{}` dictate what is part of the array and what isn't. If its not in the curly braces it's not a included flag.
-
-Quotation marks are what C uses to define a string literal so in the curly braces we do `{"--hello", NULL}` to set `--hello` as a string literal, and this will be passed into feudc.flags.
 <br />
 
 5. Line 5: Now the flag capture, this is a int function similar to the main function. `feudc.catch_flags()` takes in all flags you want to check for then if found executes the function you pass into it (The function must be a `void` function).
 
 ```c
-feudc.catch_flags((char *[]){feudc.flags[0], feudc.flags[1], NULL}, print_hello);
+feudc.catch_flags(hello_flag, print_hello);
 ```
 
-<br /> In this snippit we see that we have another array of string literals, this array is where we set which flags we want to be present to allow the function to run. As you can read it uses the same `(char *[]){}` structure as we used earlier on to set all the flags in `feudc.flags()`.
+<br /> In this snippit we see that we have another array of string literals, this array is where we set which flags we want to be present to allow the function to run. As you can read it uses the same `hello_flag` as before and pass it into the `catch_flags` function.
 
-These passed in flags will be checked against the flags in `feudc.flags` and if they are not present it will error. The flags will be passed in and then checked they are in the `argv` array from earlier on, if so it will run the function passed in.
-
-In this snippet we use `feudc.flags[0]` and `feudc.flags[1]` to get the flags directly from the flag array but we could also use variables to set flags in both.
 <br />
 
 6. Line 6: The return, as usual we return 0.

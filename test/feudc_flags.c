@@ -39,13 +39,15 @@ int main(int argc, char **argv) {
       .enable_long = true,
   };
 
+  feudc_flag bye_flags = {
+      .flag = "bye",
+      .enable_short = true,
+      .enable_long = true,
+  };
+
   // Only supports void functions, int functions don't work.
   feudc.catch_flags(hello_flags, print_hello);
-
-  // feudc_flags bye_flags;
-  // bye_flags.flags = (char *[]){"-b", "--bye", END};
-
-  // feudc.catch_flags(bye_flags, print_goodbye);
+  feudc.catch_flags(bye_flags, print_hello);
 
   return 0;
 }

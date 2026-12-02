@@ -29,7 +29,7 @@ and value flags (`vflags`).
 
 ## Flags and options
 
-`feudc.flags = (char *[]){ ... };`
+`feudc_flag flag = { ... };`
 : Defines the flags to use with feudc.
 
 `feudc.options = (char *[]){ ... };`

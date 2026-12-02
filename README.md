@@ -35,13 +35,13 @@ sudo make remove
 
 ### feudc functions:
 
-| Functions (default)                               | Actions                                          |
-| :------------------------------------------------ | :----------------------------------------------- |
-| `feudc.capture(int argc, char** argv);`           | Pass in argc and argv to be used by feudc        |
-| `feudc_flag flags = { ... };`                     | Passing flags you want to use into feudc         |
-| `feudc.options = (char *[]){};`                   | Passing options you want to use into feudc       |
-| `feudc.catch_flags(char **flags, void *function)` | Pass flags for to activate function into feudc   |
-| `feudc.catch_flags(char **flags, void *function)` | Pass options for to activate function into feudc |
+| Functions (default)                                  | Actions                                          |
+| :--------------------------------------------------- | :----------------------------------------------- |
+| `feudc.capture(int argc, char** argv);`              | Pass in argc and argv to be used by feudc        |
+| `feudc_flag flags = { ... };`                        | Passing flags you want to use into feudc         |
+| `feudc.options = (char *[]){};`                      | Passing options you want to use into feudc       |
+| `feudc.catch_flags(feudc_flag, void (*function)`     | Pass flags for to activate function into feudc   |
+| `feudc.catch_options(char **flags, void (*function)` | Pass options for to activate function into feudc |
 
 | Functions (oflags)                                                       | Actions                                                 |
 | :----------------------------------------------------------------------- | :------------------------------------------------------ |

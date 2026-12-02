@@ -33,20 +33,19 @@ int main(int argc, char **argv) {
   feudc.capture(argc, argv); // Unmodified
 
   // Set flags that feudc will check for (when called to check for them)
-  feudc_flags hello_flags;
-  hello_flags.flags = (char *[]){"-h", "--hello", END};
-
-  feudc_flags bye_flags;
-  bye_flags.flags = (char *[]){"-b", "--bye", END};
+  feudc_flag hello_flags = {
+      .flag = "hello",
+      .enable_short = true,
+      .enable_long = true,
+  };
 
   // Only supports void functions, int functions don't work.
   feudc.catch_flags(hello_flags, print_hello);
-  feudc.catch_flags(bye_flags, print_goodbye);
 
-  // Still usable syntax (Above is preffered method)
-  //
-  // feudc.flags.flags = (char *[]){"-h", "--hello", NULL};
-  // feudc.catch_flags(feudc.flags, print_hello);
+  // feudc_flags bye_flags;
+  // bye_flags.flags = (char *[]){"-b", "--bye", END};
+
+  // feudc.catch_flags(bye_flags, print_goodbye);
 
   return 0;
 }

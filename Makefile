@@ -13,7 +13,7 @@ CFLAGS   ?= -O2 -Wall -fPIC
 
 SRC      := src
 BUILD    := build
-SOURCES  := $(SRC)/feudc.c $(SRC)/compare.c $(SRC)/find.c
+SOURCES  := $(SRC)/feudc.c $(SRC)/compare.c $(SRC)/find.c $(SRC)/flags.c
 OBJECTS  := $(patsubst $(SRC)/%.c,$(BUILD)/%.o,$(SOURCES))
 
 TARGET   := libfeudc.a

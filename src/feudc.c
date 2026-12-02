@@ -31,20 +31,6 @@ void handle_argument_capture(int argc, char **argv) {
   return;
 }
 
-// Catch set flags in feudc.flags
-int handle_catch_flags(feudc_flags flags, void (*function)(void)) {
-  if (function == NULL || flags.flags == NULL || captured_argc < 2) {
-    return 1;
-  }
-
-  if (check_array(flags.flags, captured_argc) != 0) {
-    return 1;
-  }
-
-  function();
-  return 0;
-}
-
 // Catch set options in feudc.options
 int handle_catch_options(char **options, void (*function)(void)) {
   if (function == NULL || options == NULL || captured_argc < 2) {

@@ -37,17 +37,19 @@ int main(int argc, char **argv) {
       .flag = "hello",
       .enable_short = true,
       .enable_long = true,
+      .function = print_hello,
   };
 
   feudc_flag bye_flags = {
       .flag = "bye",
       .enable_short = true,
       .enable_long = true,
+      .function = print_goodbye,
   };
 
   // Only supports void functions, int functions don't work.
-  feudc.catch_flags(hello_flags, print_hello);
-  feudc.catch_flags(bye_flags, print_hello);
+  feudc.catch_flags(hello_flags);
+  feudc.catch_flags(bye_flags);
 
   return 0;
 }

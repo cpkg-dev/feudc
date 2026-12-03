@@ -21,10 +21,9 @@
 #include <stdio.h>
 
 // Catch set flags in feudc.flags
-int handle_catch_flags(feudc_flag target_flag, void (*function)(void)) {
-  if (function == NULL || target_flag.flag == NULL ||
-      target_flag.flag[0] == '\0' || captured_argv == NULL ||
-      captured_argc < 2) {
+int handle_catch_flags(feudc_flag target_flag) {
+  if (target_flag.flag == NULL || target_flag.flag[0] == '\0' ||
+      captured_argv == NULL || captured_argc < 2) {
     return 1;
   }
 
@@ -54,7 +53,7 @@ int handle_catch_flags(feudc_flag target_flag, void (*function)(void)) {
     }
 
     if (matched) {
-      function();
+      target_flag.function();
       return 0;
     }
   }

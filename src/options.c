@@ -30,6 +30,9 @@ int handle_catch_options(feudc_options target_options) {
     return 1;
   }
 
+  if (target_options.function == NULL)
+    return 0;
+
   target_options.function();
   return 0;
 }

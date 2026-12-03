@@ -44,7 +44,7 @@ int main(int argc, char **argv) {
       .flag = "bye",
       .enable_short = true,
       .enable_long = true,
-      .function = print_goodbye,
+      .function = NULL,
   };
 
   // Only supports void functions, int functions don't work.

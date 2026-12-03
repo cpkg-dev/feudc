@@ -53,6 +53,9 @@ int handle_catch_flags(feudc_flag target_flag) {
     }
 
     if (matched) {
+      if (target_flag.function == NULL)
+        return 0;
+
       target_flag.function();
       return 0;
     }

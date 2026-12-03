@@ -31,20 +31,6 @@ void handle_argument_capture(int argc, char **argv) {
   return;
 }
 
-// Catch set options in feudc.options
-int handle_catch_options(char **options, void (*function)(void)) {
-  if (function == NULL || options == NULL || captured_argc < 2) {
-    return 1;
-  }
-
-  if (check_array(options, captured_argc) != 0) {
-    return 1;
-  }
-
-  function();
-  return 0;
-}
-
 // Working with oflags
 void handle_set_oflags(struct feudc_type *feudc_varient, const char *option,
                        const char *flag) {

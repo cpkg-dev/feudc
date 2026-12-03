@@ -33,12 +33,19 @@ int main(int argc, char **argv) {
   feudc.capture(argc, argv); // Unmodified
 
   // Set options that feudc will check for (when called to check for them)
-  feudc.options = (char *[]){"hello", "bye", NULL};
+  feudc_options hello_option = {
+      .options = (char *[]){"hello", NULL},
+      .function = print_hello,
+  };
+
+  feudc_options bye_option = {
+      .options = (char *[]){"bye", NULL},
+      .function = print_goodbye,
+  };
 
   // Only supports void functions, int functions don't work.
-  feudc.catch_options((char *[]){feudc.options[0], NULL}, print_hello);
-
-  feudc.catch_options((char *[]){feudc.options[1], NULL}, print_goodbye);
+  feudc.catch_options(hello_option);
+  feudc.catch_options(bye_option);
 
   return 0;
 }

@@ -28,7 +28,13 @@ typedef struct {
   char *flag;
   bool enable_short;
   bool enable_long;
+  void (*function)(void);
 } feudc_flag;
+
+typedef struct {
+  char **options;
+  void (*function)(void);
+} feudc_options;
 
 typedef struct feudc_type {
   // capture
@@ -36,17 +42,13 @@ typedef struct feudc_type {
       int argc,
       char **argv); // capture the arguments passed so feudc can function
 
-  feudc_flag flag; // Set flags for feudc to look out for
-  char **options;  // Set options for feudc to look out for
+  feudc_flag flag;       // Set flags for feudc to look out for
+  feudc_options options; // Set options for feudc to look out for
 
   // catch flags and options
-  int (*catch_flags)(
-      feudc_flag target_flag,  // Catch a flag specifed in feudc.flags
-      void (*function)(void)); // execute a function
+  int (*catch_flags)(feudc_flag target_flag); // Catch flag specified
 
-  int (*catch_options)(
-      char **flags,            // Catch an option specified in feudc.options and
-      void (*function)(void)); // execute a function
+  int (*catch_options)(feudc_options target_options); // Catch options specified
 
   // oflags (option flags)
   char *oflags[3];

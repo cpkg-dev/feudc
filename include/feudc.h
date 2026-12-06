@@ -47,6 +47,7 @@ typedef struct feudc_oflags {
 
 typedef struct feudc_vflags {
   struct feudc_options *option;
+  struct feudc_flags *flag;
   void (*function)(void);
 } feudc_vflags;
 

@@ -31,9 +31,10 @@ typedef struct {
   void (*function)(void);
 } feudc_flag;
 
-typedef struct {
+typedef struct feudc_options {
   char **options;
   void (*function)(void);
+  struct feudc_options *origin; // Uses the option from origin feudc_option
 } feudc_options;
 
 typedef struct feudc_type {
@@ -42,28 +43,14 @@ typedef struct feudc_type {
       int argc,
       char **argv); // capture the arguments passed so feudc can function
 
-  feudc_flag flag;       // Set flags for feudc to look out for
-  feudc_options options; // Set options for feudc to look out for
-
   // catch flags and options
   int (*catch_flags)(feudc_flag target_flag); // Catch flag specified
+  int (*catch_options)(
+      struct feudc_options target_options); // Catch options specified
 
-  int (*catch_options)(feudc_options target_options); // Catch options specified
-
-  // oflags (option flags)
-  char *oflags[3];
-
-  void (*set_oflags)(struct feudc_type *feud_varient, const char *option,
-                     const char *flag);
-
-  int (*catch_oflags)(struct feudc_type oflag, void (*function)(void));
-
-  // vflags (value "options" flags)
-  char *vflags[2];
-  void (*set_vflags)(struct feudc_type *feud_varient, const char *option);
-
-  int (*catch_vflags)(struct feudc_type vflag, void (*function)(char *));
-
+  // oflags (option flags) and vflags (value "options" flags)
+  int (*catch_oflags)(struct feudc_oflag oflag, void (*function)(void));
+  int (*catch_vflags)(struct feudc_oflag vflag, void (*function)(char *));
 } feudc_type;
 
 #define END NULL /* The same as NULL, used on the end of char *[] */

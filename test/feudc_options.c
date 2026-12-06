@@ -34,11 +34,19 @@ int main(int argc, char **argv) {
 
   // Set options that feudc will check for (when called to check for them)
   feudc_options hello_option = {
+      .origin = NULL,
+      .options = (char *[]){"hello", NULL},
+      .function = print_hello,
+  };
+
+  feudc_options hello_user_option = {
+      .origin = &hello_option,
       .options = (char *[]){"hello", NULL},
       .function = print_hello,
   };
 
   feudc_options bye_option = {
+      // .origin = NULL,
       .options = (char *[]){"bye", NULL},
       .function = print_goodbye,
   };

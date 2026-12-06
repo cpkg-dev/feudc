@@ -102,8 +102,6 @@ int handle_catch_vflags(struct feudc_type feudc_varient,
 feudc_type feudc = {
     .capture = handle_argument_capture,
 
-    .options = NULL,
-
     .catch_flags = handle_catch_flags,
     .catch_options = handle_catch_options,
 

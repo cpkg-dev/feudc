@@ -35,7 +35,7 @@ int handle_catch_flags(feudc_flag target_flag) {
     bool matched = false;
     char buffer[2048];
 
-    if (target_flag.enable_long) {
+    if (target_flag.long_flag) {
       int written = snprintf(buffer, sizeof(buffer), "--%s", target_flag.flag);
       if (written > 0 && (size_t)written < sizeof(buffer) &&
           compare(buffer, captured_argv[i]) == 0) {
@@ -43,7 +43,7 @@ int handle_catch_flags(feudc_flag target_flag) {
       }
     }
 
-    if (!matched && target_flag.enable_short) {
+    if (!matched && target_flag.short_flag) {
       int written =
           snprintf(buffer, sizeof(buffer), "-%c", target_flag.flag[0]);
       if (written > 0 && (size_t)written < sizeof(buffer) &&

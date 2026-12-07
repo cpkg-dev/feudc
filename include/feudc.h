@@ -23,6 +23,8 @@
 #include <stdbool.h>
 #endif
 
+#include <stdlib.h>
+
 // Making specific flags for feudc
 typedef struct {
   char *flag;             // The flag you want to check for
@@ -59,8 +61,11 @@ typedef struct feudc_type {
 
   // catch flags and options
   int (*catch_flag)(feudc_flag target_flag); // Catch flag specified
+
   int (*catch_option)(
       struct feudc_option target_options); // Catch options specified
+  int (*catch_options)(struct feudc_option target_options[],
+                       size_t count); // Catch options specified
 
   // oflags (option flags) and vflags (value "options" flags)
   int (*catch_oflag)(feudc_oflag oflag); // Catch oflags

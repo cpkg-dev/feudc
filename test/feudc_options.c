@@ -41,6 +41,7 @@ int main(int argc, char **argv) {
       .function = print_hello,
   };
 
+  // Only supports void functions, int functions don't work.
   feudc_option hello_user_option = {
       .origin = &hello_option,
       .options = (char *[]){"user", NULL},
@@ -53,10 +54,14 @@ int main(int argc, char **argv) {
       .function = print_goodbye,
   };
 
-  // Only supports void functions, int functions don't work.
-  feudc.catch_option(hello_option);
-  feudc.catch_option(hello_user_option);
-  feudc.catch_option(bye_option);
+  // Run single catchs of options
+  // feudc.catch_option(hello_option);
+  // feudc.catch_option(hello_user_option);
+  // feudc.catch_option(bye_option);
+
+  // Catch multiple options, uses the FEUDC_LOCK.
+  feudc.catch_options(
+      (feudc_option[]){hello_option, hello_user_option, bye_option}, 3);
 
   return 0;
 }

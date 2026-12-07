@@ -31,86 +31,16 @@ void handle_argument_capture(int argc, char **argv) {
   return;
 }
 
-// Working with oflags
-void handle_set_oflags(struct feudc_type *feudc_varient, const char *option,
-                       const char *flag) {
-  feudc_varient->oflags[0] = (char *)option;
-  feudc_varient->oflags[1] = (char *)flag;
-  feudc_varient->oflags[2] = NULL;
-}
-
-int handle_catch_oflag(struct feudc_type feudc_varient,
-                       void (*function)(void)) {
-  if (feudc_varient.oflags[0] == NULL || feudc_varient.oflags[1] == NULL ||
-      captured_argv == NULL || captured_argc < 2) {
-    return 1;
-  }
-
-  for (int i = 1; i + 1 < captured_argc; i++) {
-    if (captured_argv[i] == NULL || captured_argv[i + 1] == NULL) {
-      continue;
-    }
-
-    if (compare(captured_argv[i], feudc_varient.oflags[0]) == 0 &&
-        compare(captured_argv[i + 1], feudc_varient.oflags[1]) == 0) {
-      function();
-      return 0;
-    }
-  }
-
-  return 1;
-}
-
 // Working with vflags
-void handle_set_vflags(struct feudc_type *feudc_varient, const char *option) {
-  feudc_varient->vflags[0] = (char *)option;
-  feudc_varient->vflags[1] = NULL;
-}
-
-int handle_catch_vflags(struct feudc_type feudc_varient,
-                        void (*function)(char *)) {
-  if (feudc_varient.vflags[0] == NULL || captured_argv == NULL ||
-      captured_argc < 2) {
-    return 1;
-  }
-
-  char *passing_variable = NULL;
-
-  for (int i = 0; i < captured_argc; i++) {
-    if (captured_argv[i + 1] == NULL)
-      return 1;
-
-    if (compare(feudc_varient.vflags[0], captured_argv[i + 1]) == 0) {
-      passing_variable = feudc_varient.vflags[0];
-
-      // find = in captured_argv
-      if (find("=", captured_argv[i + 2]) == 0) {
-        passing_variable = captured_argv[i + 3];
-        break;
-      } else {
-        passing_variable = captured_argv[i + 2];
-        break;
-      }
-    }
-  }
-
-  function(passing_variable);
-  return 0;
-}
+int handle_catch_vflag(struct feudc_vflag target_vflags) { return 0; }
 
 // Default values for feudc
 feudc_type feudc = {
     .capture = handle_argument_capture,
 
-    .catch_flags = handle_catch_flags,
-    .catch_options = handle_catch_options,
+    .catch_flag = handle_catch_flag,
+    .catch_option = handle_catch_option,
 
-    .oflags = NULL,
-    .set_oflags = handle_set_oflags,
-    .catch_oflags = handle_catch_oflag,
-
-    .vflags = NULL,
-    .set_vflags = handle_set_vflags,
-    .catch_vflags = handle_catch_vflags,
-
+    .catch_oflag = handle_catch_oflag,
+    .catch_vflag = handle_catch_vflag,
 };

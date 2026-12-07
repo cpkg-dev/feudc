@@ -24,6 +24,8 @@ void print_hello() {
   return;
 }
 
+void print_hello_user() { printf("Hello, User!\n"); }
+
 void print_goodbye() {
   printf("Goodbye!\n");
   return;
@@ -33,27 +35,28 @@ int main(int argc, char **argv) {
   feudc.capture(argc, argv); // Unmodified
 
   // Set options that feudc will check for (when called to check for them)
-  feudc_options hello_option = {
+  feudc_option hello_option = {
       .origin = NULL,
       .options = (char *[]){"hello", NULL},
       .function = print_hello,
   };
 
-  feudc_options hello_user_option = {
+  feudc_option hello_user_option = {
       .origin = &hello_option,
-      .options = (char *[]){"hello", NULL},
-      .function = print_hello,
+      .options = (char *[]){"user", NULL},
+      .function = print_hello_user,
   };
 
-  feudc_options bye_option = {
+  feudc_option bye_option = {
       // .origin = NULL,
       .options = (char *[]){"bye", NULL},
       .function = print_goodbye,
   };
 
   // Only supports void functions, int functions don't work.
-  feudc.catch_options(hello_option);
-  feudc.catch_options(bye_option);
+  feudc.catch_option(hello_option);
+  feudc.catch_option(hello_user_option);
+  feudc.catch_option(bye_option);
 
   return 0;
 }

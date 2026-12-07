@@ -15,3 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+
+#include "include/feudc_internal.h"
+// #include <stdio.h>
+
+int handle_catch_oflag(struct feudc_oflag target_oflag) { return 0; }

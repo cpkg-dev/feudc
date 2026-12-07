@@ -21,7 +21,7 @@
 #include <stdio.h>
 
 // Catch set options in feudc.options
-int handle_catch_options(feudc_options target_options) {
+int handle_catch_option(struct feudc_option target_options) {
   if (target_options.options == NULL || captured_argc < 2) {
     return 1;
   }
@@ -29,6 +29,8 @@ int handle_catch_options(feudc_options target_options) {
   if (check_array(target_options.options, captured_argc) != 0) {
     return 1;
   }
+
+  // printf("%s\n", target_options.origin->options[0]);
 
   if (target_options.function == NULL)
     return 0;

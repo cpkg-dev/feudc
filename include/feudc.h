@@ -27,10 +27,12 @@
 
 // Making specific flags for feudc
 typedef struct {
-  char *flag;             // The flag you want to check for
-  bool short_flag;        // If you want the flag to be found as "-[flag[0]]"
-  bool long_flag;         // If you wan the flag to be found as "--[flag]"
-  void (*function)(void); // The void function to run if flag found
+  char *flag;      // The flag you want to check for
+  bool short_flag; // If you want the flag to be found as "-[flag[0]]"
+  bool long_flag;  // If you wan the flag to be found as "--[flag]"
+  union {
+    void, int,
+  } function; // The void function to run if flag found
 } feudc_flag;
 
 typedef struct feudc_option {

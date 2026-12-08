@@ -23,16 +23,34 @@
 #include <stdbool.h>
 #endif
 
+#include <errno.h>
 #include <stdlib.h>
+
+// Function type enum
+typedef enum {
+  none_func = 0,
+  void_func,
+  int_func,
+  void_args_func,
+  int_args_func,
+} func_t;
 
 // Making specific flags for feudc
 typedef struct {
   char *flag;      // The flag you want to check for
   bool short_flag; // If you want the flag to be found as "-[flag[0]]"
   bool long_flag;  // If you wan the flag to be found as "--[flag]"
+
+  // union for different functions
   union {
-    void, int,
-  } function; // The void function to run if flag found
+    void (*void_func)(void);
+    int (*int_func)(void);
+    void (*void_args_func)(char **);
+    int (*int_args_func)(char **);
+  } function;
+
+  // Set function type from the func_t type definition
+  func_t function_type;
 } feudc_flag;
 
 typedef struct feudc_option {
@@ -77,6 +95,41 @@ typedef struct feudc_type {
       feudc_oflag target_oflags,
       struct feudc_vflag target_vflags); // Catch options specified
 } feudc_type;
+
+// Macros
+// Signature checks (note: char *[] in a parameter list has type char **)
+#define IS_VOID_FN(fn)                                                         \
+  __builtin_types_compatible_p(__typeof__(&(fn)), void (*)(void))
+#define IS_INT_FN(fn)                                                          \
+  __builtin_types_compatible_p(__typeof__(&(fn)), int (*)(void))
+#define IS_VOID_ARGS_FN(fn)                                                    \
+  __builtin_types_compatible_p(__typeof__(&(fn)), void (*)(char **))
+#define IS_INT_ARGS_FN(fn)                                                     \
+  __builtin_types_compatible_p(__typeof__(&(fn)), int (*)(char **))
+
+#define IS_VALID_FN(fn)                                                        \
+  (IS_VOID_FN(fn) || IS_INT_FN(fn) || IS_VOID_ARGS_FN(fn) || IS_INT_ARGS_FN(fn))
+
+#define SET_FUNC(fn)                                                           \
+  .function_type = ((void)sizeof(char[IS_VALID_FN(fn) ? 1 : -1]),              \
+                    IS_VOID_FN(fn)        ? void_func                          \
+                    : IS_INT_FN(fn)       ? int_func                           \
+                    : IS_VOID_ARGS_FN(fn) ? void_args_func                     \
+                                          : int_args_func),                    \
+  .function = __builtin_choose_expr(                                           \
+      IS_VOID_FN(fn),                                                          \
+      ((__typeof__(((example){0}).function)){                                  \
+          .void_func = (void (*)(void))(void *)(fn)}),                         \
+      __builtin_choose_expr(                                                   \
+          IS_INT_FN(fn),                                                       \
+          ((__typeof__(((example){0}).function)){                              \
+              .int_func = (int (*)(void))(void *)(fn)}),                       \
+          __builtin_choose_expr(                                               \
+              IS_VOID_ARGS_FN(fn),                                             \
+              ((__typeof__(((example){0}).function)){                          \
+                  .void_args_func = (void (*)(char **))(void *)(fn)}),         \
+              ((__typeof__(((example){0}).function)){                          \
+                  .int_args_func = (int (*)(char **))(void *)(fn)}))))
 
 #define END NULL /* The same as NULL, used on the end of char *[] */
 extern feudc_type feudc;

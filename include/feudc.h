@@ -96,42 +96,44 @@ typedef struct feudc_type {
       struct feudc_vflag target_vflags); // Catch options specified
 } feudc_type;
 
+extern feudc_type feudc;
+
 // Macros
 // Signature checks (note: char *[] in a parameter list has type char **)
-#define IS_VOID_FN(fn)                                                         \
+#define FEUDC_IS_VOID_FN(fn)                                                   \
   __builtin_types_compatible_p(__typeof__(&(fn)), void (*)(void))
-#define IS_INT_FN(fn)                                                          \
+#define FEUDC_IS_INT_FN(fn)                                                    \
   __builtin_types_compatible_p(__typeof__(&(fn)), int (*)(void))
-#define IS_VOID_ARGS_FN(fn)                                                    \
+#define FEUDC_IS_VOID_ARGS_FN(fn)                                              \
   __builtin_types_compatible_p(__typeof__(&(fn)), void (*)(char **))
-#define IS_INT_ARGS_FN(fn)                                                     \
+#define FEUDC_IS_INT_ARGS_FN(fn)                                               \
   __builtin_types_compatible_p(__typeof__(&(fn)), int (*)(char **))
 
-#define IS_VALID_FN(fn)                                                        \
-  (IS_VOID_FN(fn) || IS_INT_FN(fn) || IS_VOID_ARGS_FN(fn) || IS_INT_ARGS_FN(fn))
+#define FEUDC_IS_VALID_FN(fn)                                                  \
+  (FEUDC_IS_VOID_FN(fn) || FEUDC_IS_INT_FN(fn) || FEUDC_IS_VOID_ARGS_FN(fn) || \
+   FEUDC_IS_INT_ARGS_FN(fn))
 
-#define SET_FUNC(fn)                                                           \
-  .function_type = ((void)sizeof(char[IS_VALID_FN(fn) ? 1 : -1]),              \
-                    IS_VOID_FN(fn)        ? void_func                          \
-                    : IS_INT_FN(fn)       ? int_func                           \
-                    : IS_VOID_ARGS_FN(fn) ? void_args_func                     \
-                                          : int_args_func),                    \
+#define FEUDC_SET_FUNC(TYPE, fn)                                               \
+  .function_type = ((void)sizeof(char[FEUDC_IS_VALID_FN(fn) ? 1 : -1]),        \
+                    FEUDC_IS_VOID_FN(fn)        ? void_func                    \
+                    : FEUDC_IS_INT_FN(fn)       ? int_func                     \
+                    : FEUDC_IS_VOID_ARGS_FN(fn) ? void_args_func               \
+                                                : int_args_func),              \
   .function = __builtin_choose_expr(                                           \
-      IS_VOID_FN(fn),                                                          \
-      ((__typeof__(((example){0}).function)){                                  \
-          .void_func = (void (*)(void))(void *)(fn)}),                         \
+      FEUDC_IS_VOID_FN(fn),                                                    \
+      ((__typeof__(((TYPE){0}).function)){.void_func =                         \
+                                              (void (*)(void))(void *)(fn)}),  \
       __builtin_choose_expr(                                                   \
-          IS_INT_FN(fn),                                                       \
-          ((__typeof__(((example){0}).function)){                              \
+          FEUDC_IS_INT_FN(fn),                                                 \
+          ((__typeof__(((TYPE){0}).function)){                                 \
               .int_func = (int (*)(void))(void *)(fn)}),                       \
           __builtin_choose_expr(                                               \
-              IS_VOID_ARGS_FN(fn),                                             \
-              ((__typeof__(((example){0}).function)){                          \
+              FEUDC_IS_VOID_ARGS_FN(fn),                                       \
+              ((__typeof__(((TYPE){0}).function)){                             \
                   .void_args_func = (void (*)(char **))(void *)(fn)}),         \
-              ((__typeof__(((example){0}).function)){                          \
+              ((__typeof__(((TYPE){0}).function)){                             \
                   .int_args_func = (int (*)(char **))(void *)(fn)}))))
 
 #define END NULL /* The same as NULL, used on the end of char *[] */
-extern feudc_type feudc;
 
 #endif // FEUDC_H

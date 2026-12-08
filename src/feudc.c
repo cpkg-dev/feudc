@@ -41,6 +41,8 @@ feudc_type feudc = {
     .catch_flag = handle_catch_flag,
     .catch_option = handle_catch_option,
 
+    // .feudc_catch = handle_feudc_catch,
+
     .catch_oflag = handle_catch_oflag,
     .catch_vflag = handle_catch_vflag,
 };

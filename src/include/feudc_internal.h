@@ -30,7 +30,7 @@ int find(char *origin, char *in_string);
 int handle_catch_flag(feudc_flag target_flag);
 int handle_catch_option(struct feudc_option target_option);
 
-int handle_catch_oflag(struct feudc_oflag target_oflag);
+int handle_catch_oflag(feudc_oflag target_oflag);
 // int handle_catch_vflag(struct feudc_vflag target_vflag);
 
 // State lock (lock when looking for args and parsing)

@@ -60,8 +60,9 @@ int main(int argc, char **argv) {
   // feudc.catch_option(bye_option);
 
   // Catch multiple options, uses the FEUDC_LOCK.
-  feudc.catch_options(
-      (feudc_option[]){hello_option, hello_user_option, bye_option}, 3);
+  feudc.feudc_catch(
+      NULL, (feudc_option[]){hello_option, hello_user_option, bye_option},
+      (feudc_oflag){0}, (feudc_vflag){0});
 
   return 0;
 }

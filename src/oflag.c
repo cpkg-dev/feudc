@@ -19,4 +19,4 @@
 #include "include/feudc_internal.h"
 // #include <stdio.h>
 
-int handle_catch_oflag(struct feudc_oflag target_oflag) { return 0; }
+int handle_catch_oflag(feudc_oflag target_oflag) { return 0; }

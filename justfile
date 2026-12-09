@@ -1,4 +1,7 @@
-build-test-flag:
+build-lib:
+    make build
+
+build-test-flag: build-lib
     @ # Compile feudc flags test file
 
     @echo "Compile the flag test file"

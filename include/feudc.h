@@ -25,12 +25,15 @@
 
 #include <__stddef_null.h>
 
+/* type definition for functions */
+typedef union {
+  void (*with_void)(void);
+  int (*with_int)(void);
+} function_t;
+
 typedef struct {
   char **flag;
-  union {
-    void (*with_void)(void);
-    int (*with_int)(void);
-  } function;
+  function_t function;
 } feudc_flag;
 
 typedef struct feudc_type {

@@ -32,10 +32,7 @@ int handle_capture(int passed_argc, char **passed_argv) {
   return 0;
 }
 
-int handle_catch_flag(feudc_flag flag) {
-  flag.function.run_void();
-  return 0;
-}
+int handle_catch_flag(feudc_flag flag) { return flag.function.with_int(); }
 
 // Initialise feudc
 feudc_type feudc = {

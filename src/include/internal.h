@@ -1,5 +1,5 @@
 /*
- * feudc  :  a argument parser for C
+ * feudc a argument parser for C
  * Copyright (C) 2026 cpkg-team
 
  * This program is free software: you can redistribute it and/or modify
@@ -31,12 +31,12 @@ int check_array(char **array, int count_max);
 int find(char *origin, char *in_string);
 
 // Type definitions
-typedef struct {
-  union {
-    void(*void_function);
-    int int_function;
-  } function;
-  func_t function_type;
-} feudc_callback_t;
+// typedef struct {
+// union {
+// void(*void_function);
+// int int_function;
+// } function;
+// func_t function_type;
+// } feudc_callback_t;
 
 #endif // FEUDC_INTERNAL_H

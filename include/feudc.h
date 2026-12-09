@@ -1,5 +1,5 @@
 /*
- * feudc  :  a argument parser for C
+ * feudc a argument parser for C
  * Copyright (C) 2026 cpkg-team
 
  * This program is free software: you can redistribute it and/or modify

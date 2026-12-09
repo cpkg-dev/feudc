@@ -1,0 +1,17 @@
+build-test-flag:
+    @ # Compile feudc flags test file
+
+    @echo "Compile the flag test file"
+    clang -Wall -Wextra -Wpedantic -O2 test/test_flags.c build/libfeudc.a -o build/test_flag
+
+
+test: build-test-flag
+    @ # Test feudc with flags
+
+    @echo "Testing feudc with raw flags"
+    ./build/test_flag -h
+    ./build/test_flag --hello
+
+    @echo "Testing feudc with flags and options/variables"
+    ./build/test_flag hello --user
+    ./build/test_flag --hello "Asaki"

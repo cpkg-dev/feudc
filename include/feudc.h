@@ -23,9 +23,26 @@
 #include <stdbool.h>
 #endif
 
+#include <__stddef_null.h>
+
+typedef struct {
+  char **flag;
+  union {
+    void (*with_void)(void);
+    int (*with_int)(void);
+  } function;
+} feudc_flag;
+
 typedef struct feudc_type {
-  // capture argc and argv for feudc
+  /* Capture unmodified argv and argc */
   int (*capture)(int passed_argc, char **passed_argv);
+
+  /* Catch a feudc flag, and execute the function if found */
+  int (*catch_flag)(feudc_flag flag);
+
+  /* Catch all feudc types (feudc_flag, feudc_option, feudc_oflag, feudc_vflag)
+   * at once */
+  int (*catch_all)(feudc_flag flags[]);
 } feudc_type;
 
 extern feudc_type feudc;

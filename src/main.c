@@ -17,6 +17,7 @@
 */
 
 #include "../include/feudc.h"
+#include "include/internal.h"
 // #include "stdio.h"
 
 // Globally used stored argc and argv
@@ -31,7 +32,14 @@ int handle_capture(int passed_argc, char **passed_argv) {
   return 0;
 }
 
+int handle_catch_flag(feudc_flag flag) {
+  flag.function.run_void();
+  return 0;
+}
+
 // Initialise feudc
 feudc_type feudc = {
     .capture = handle_capture,
+    .catch_flag = handle_catch_flag,
+    // .catch_all = handle_catch_all,
 };

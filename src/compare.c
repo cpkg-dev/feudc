@@ -29,15 +29,3 @@ int compare(char *origin, char *check_against) {
 
   return 1;
 }
-
-int check_array(char **array, int count_max) {
-  for (int i = 1; i < count_max; i++) {      // Go through argv
-    for (int x = 0; array[x] != NULL; x++) { // Stop at NULL terminator
-      if (compare(array[x], stored_argv[i]) == 0) {
-        return 0;
-      }
-    }
-  }
-
-  return 1;
-}

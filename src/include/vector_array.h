@@ -30,6 +30,7 @@ typedef struct {
   size_t capacity;
 } StringVec;
 
+/* String vector function */
 void vec_init(StringVec *v);
 int vec_push(StringVec *v, const char *s);
 void vec_free(StringVec *v);

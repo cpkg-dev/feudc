@@ -61,8 +61,14 @@ int handle_catch_flag(feudc_flag flag) {
     }
   }
 
-  for (size_t i = 0; i < build_flags.size; i++) {
+  /* Print out the string vector */
+  bool found = false;
+
+  for (size_t i = 0; i < build_flags.size || found == true; i++) {
     printf("[%zu] %s\n", i, build_flags.items[i]);
+
+    if (compare() == 0)
+      found = true;
   }
 
   /* Free the string vector */

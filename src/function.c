@@ -1,24 +1,22 @@
-#include "../include/feudc.h"
-#include "include/internal.h"
+/*
+ * feudc a argument parser for C
+ * Copyright (C) 2026 cpkg-team
 
-// OLD CODE< NOT WORKING
-// int run_function(feudc_callback_t ex, char *args[]) {
-// switch (ex.function_type) {
-// case none_func:
-// return 0;
-// case void_func:
-// if (ex.function.void_function)
-// ex.function.void_function();
-// return 0;
-// case int_func:
-// return ex.function.int_function ? ex.function.int_function() : 0;
-// case void_args_func:
-// if (ex.function.void_args_function)
-// ex.function.void_args_function(args);
-// return 0;
-// case int_args_func:
-// return ex.function.int_args_function ? ex.function.int_args_function(args)
-// : 0;
-// }
-// return 0;
-// }
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
+#include "include/function.h"
+#include "../include/feudc.h"
+
+int handle_function_run(function_t funtion) { return 0; }

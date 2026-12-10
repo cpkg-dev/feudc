@@ -16,8 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-#ifndef FEUDC_INTERNAL_H
-#define FEUDC_INTERNAL_H
+#ifndef INTERNAL_H
+#define INTERNAL_H
 
 /* Include feudc header for types */
 #include "../../include/feudc.h"
@@ -31,4 +31,4 @@ int compare(char *origin, char *check_against);
 int check_array(char **array, int count_max);
 int find(char *origin, char *in_string);
 
-#endif // FEUDC_INTERNAL_H
+#endif // INTERNAL_H

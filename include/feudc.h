@@ -64,7 +64,7 @@ typedef struct feudc_type {
   int (*catch_all)(feudc_flag flags[]);
 
   /* Generation of shell completion */
-  int generate_shell_completion(shell shells[]);
+  int (*generate_shell_completion)(shell shells[]);
 } feudc_type;
 
 extern feudc_type feudc;

@@ -17,6 +17,7 @@
 */
 
 #include "../include/feudc.h"
+#include "include/handle.h"
 #include "include/internal.h"
 // #include "stdio.h"
 
@@ -32,11 +33,10 @@ int handle_capture(int passed_argc, char **passed_argv) {
   return 0;
 }
 
-int handle_catch_flag(feudc_flag flag) { return flag.function.with_int(); }
-
 // Initialise feudc
 feudc_type feudc = {
     .capture = handle_capture,
     .catch_flag = handle_catch_flag,
-    // .catch_all = handle_catch_all,
+    .catch_all = handle_catch_all,
+    .generate_shell_completion = handle_generate_shell_completion,
 };

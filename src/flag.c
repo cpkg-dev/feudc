@@ -18,5 +18,16 @@
 
 #include "../include/feudc.h"
 #include "include/handle.h"
+#include "include/internal.h"
+#include <stdio.h>
 
-int handle_catch_flag(feudc_flag flag) { return flag.function.with_int(); }
+int handle_catch_flag(feudc_flag flag) {
+  /* Check essential parts of flag passed have values */
+  if (flag.flag == NULL || flag.flag[0] == NULL || stored_argv == NULL ||
+      stored_argc == 1) {
+    return 1;
+  }
+
+  /* Return functions output */
+  return flag.function.with_int();
+}

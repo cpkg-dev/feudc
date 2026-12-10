@@ -1,8 +1,12 @@
 #include "../include/feudc.h"
 #include <stdio.h>
 
-int print_hello(void) {
-  printf("Hello, User!\n");
+int usage(void) {
+  puts("Usage: hello [option] <-/--flag>"
+       "\n"
+       "\t- --username= <username>"
+       "\n"
+       "\n");
   return 0;
 }
 
@@ -12,13 +16,13 @@ int main(int argc, char **argv) {
 
   /* Make a new feudc flag */
   feudc_flag hello_flag = {
-      .flag = (char *[]){"hello", END},
-      .description = "The hello flag, say hello",
+      .flag = (char *[]){"help", "usage", END},
+      .description = "Help command, shows the usage :3",
       .short_flag = true,
       .upper_case = false,
-      .function.with_int = print_hello,
+      .function.with_int = usage,
   };
 
   /* You can also catch all flags at once here */
-  feudc.catch_all((feudc_flag[]){hello_flag, END});
+  feudc.catch_all((feudc_flag[]){hello_flag});
 }

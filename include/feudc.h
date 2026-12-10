@@ -31,8 +31,24 @@ typedef union {
   int (*with_int)(void);
 } function_t;
 
+/* feudc flag type definition */
 typedef struct {
+  /* Flags You want ot check for */
   char **flag;
+
+  /* Add a description to your flag (for shell completion) */
+  char *description;
+
+  /* Use short flags (single dash, single fist char) */
+  bool short_flag;
+
+  /* short flag will use and upper-case of first char instead */
+  bool upper_case;
+
+  /* Use full sized flags (double dash, full flag) */
+  bool full_flag;
+
+  /* Function you want to execute if found */
   function_t function;
 } feudc_flag;
 

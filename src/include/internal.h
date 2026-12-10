@@ -19,24 +19,16 @@
 #ifndef FEUDC_INTERNAL_H
 #define FEUDC_INTERNAL_H
 
+/* Include feudc header for types */
 #include "../../include/feudc.h"
 
-// Global argc and argv values
-extern int captured_argc;
-extern char **captured_argv;
+/* Globally used argc and argv for functionallity */
+extern int stored_argc;
+extern char **stored_argv;
 
-// Helpers
+/* Helper functions */
 int compare(char *origin, char *check_against);
 int check_array(char **array, int count_max);
 int find(char *origin, char *in_string);
-
-// Type definitions
-// typedef struct {
-// union {
-// void(*void_function);
-// int int_function;
-// } function;
-// func_t function_type;
-// } feudc_callback_t;
 
 #endif // FEUDC_INTERNAL_H

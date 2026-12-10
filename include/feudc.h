@@ -45,9 +45,6 @@ typedef struct {
   /* short flag will use and upper-case of first char instead */
   bool upper_case;
 
-  /* Use full sized flags (double dash, full flag) */
-  bool full_flag;
-
   /* Function you want to execute if found */
   function_t function;
 } feudc_flag;

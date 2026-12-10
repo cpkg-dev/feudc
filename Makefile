@@ -9,7 +9,7 @@ endif
 
 
 AR       := ar
-CFLAGS   ?= -O2 -Wall -fPIC
+CFLAGS   ?= -std=c99 -O2 -Wall -fPIC
 
 SRC      := src
 BUILD    := build

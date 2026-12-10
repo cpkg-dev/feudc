@@ -19,6 +19,7 @@
 #include "../include/feudc.h"
 #include "include/handle.h"
 #include "include/internal.h"
+#include "include/vector_array.h"
 #include <ctype.h>
 #include <stdio.h>
 
@@ -32,15 +33,21 @@ int handle_catch_flag(feudc_flag flag) {
   /* Get number of flags in flag.flags array */
   int flag_number = 0;
 
+  /* Array built flags */
+  StringVec build_flags;
+  vec_init(&build_flags);
+
   for (int flags = 0; flag.flags[flags] != NULL; flags++) {
     ++flag_number;
   }
 
+  /* TEMP: print number of flags passed */
   printf("%d\n", flag_number);
 
   /* Setting short flag if set */
   if (flag.short_flag == true) {
     for (int i = 0; i < flag_number; i++) {
+      char buffer[512];
       char sflag = '\0';
 
       /* Check if upper was enabled */
@@ -49,10 +56,17 @@ int handle_catch_flag(feudc_flag flag) {
       else
         sflag = flag.flags[i][0];
 
-      /* TEMP: print short flag */
-      printf("-%c\n", sflag);
+      snprintf(buffer, sizeof(buffer), "-%c", sflag);
+      vec_push(&build_flags, buffer);
     }
   }
+
+  for (size_t i = 0; i < build_flags.size; i++) {
+    printf("[%zu] %s\n", i, build_flags.items[i]);
+  }
+
+  /* Free the string vector */
+  vec_free(&build_flags);
 
   /* Return 0 if the function hasn't been specified */
   if (flag.function.with_int == NULL || flag.function.with_void == NULL)

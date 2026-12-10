@@ -19,6 +19,7 @@
 #include "../include/feudc.h"
 #include "include/handle.h"
 #include "include/internal.h"
+#include <ctype.h>
 #include <stdio.h>
 
 int handle_catch_flag(feudc_flag flag) {
@@ -32,15 +33,25 @@ int handle_catch_flag(feudc_flag flag) {
   int flag_number = 0;
 
   for (int flags = 0; flag.flags[flags] != NULL; flags++) {
-    printf("flag: %s\n", flag.flags[flags]);
     ++flag_number;
   }
 
   printf("%d\n", flag_number);
 
   /* Setting short flag if set */
-  // char **single_char_flag;
   if (flag.short_flag == true) {
+    for (int i = 0; i < flag_number; i++) {
+      char sflag = '\0';
+
+      /* Check if upper was enabled */
+      if (flag.upper_case == true)
+        sflag = (char)toupper((unsigned char)flag.flags[i][0]);
+      else
+        sflag = flag.flags[i][0];
+
+      /* TEMP: print short flag */
+      printf("-%c\n", sflag);
+    }
   }
 
   /* Return 0 if the function hasn't been specified */

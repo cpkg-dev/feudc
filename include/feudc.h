@@ -23,6 +23,8 @@
 #include <stdbool.h>
 #endif
 
+/* include NULL pointer (done like this so i don't have to use stdio.h for only
+ * NULL :3) */
 #include <__stddef_null.h>
 
 /* type definition for shells (autocompletion function) */

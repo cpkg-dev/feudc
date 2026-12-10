@@ -25,6 +25,9 @@
 
 #include <__stddef_null.h>
 
+/* type definition for shells (autocompletion function) */
+typedef enum { fish, bash, zsh } shell;
+
 /* type definition for functions */
 typedef union {
   void (*with_void)(void);
@@ -59,6 +62,9 @@ typedef struct feudc_type {
   /* Catch all feudc types (feudc_flag, feudc_option, feudc_oflag, feudc_vflag)
    * at once */
   int (*catch_all)(feudc_flag flags[]);
+
+  /* Generation of shell completion */
+  int generate_shell_completion(shell shells[]);
 } feudc_type;
 
 extern feudc_type feudc;

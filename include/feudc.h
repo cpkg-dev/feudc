@@ -39,7 +39,7 @@ typedef union {
 /* feudc flag type definition */
 typedef struct {
   /* Flags You want ot check for */
-  char **flag;
+  char **flags;
 
   /* Add a description to your flag (for shell completion) */
   char *description;

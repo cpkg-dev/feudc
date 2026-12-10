@@ -12,7 +12,7 @@ int main(int argc, char **argv) {
 
   /* Make a new feudc flag */
   feudc_flag hello_flag = {
-      .flag = (char *[]){"hello", END},
+      .flags = (char *[]){"hello", END},
       .description = "The hello flag, say hello",
       .short_flag = true,
       .upper_case = false,

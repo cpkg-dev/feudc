@@ -23,10 +23,29 @@
 
 int handle_catch_flag(feudc_flag flag) {
   /* Check essential parts of flag passed have values */
-  if (flag.flag == NULL || flag.flag[0] == NULL || stored_argv == NULL ||
+  if (flag.flags == NULL || flag.flags[0] == NULL || stored_argv == NULL ||
       stored_argc == 1) {
     return 1;
   }
+
+  /* Get number of flags in flag.flags array */
+  int flag_number = 0;
+
+  for (int flags = 0; flag.flags[flags] != NULL; flags++) {
+    printf("flag: %s\n", flag.flags[flags]);
+    ++flag_number;
+  }
+
+  printf("%d\n", flag_number);
+
+  /* Setting short flag if set */
+  // char **single_char_flag;
+  if (flag.short_flag == true) {
+  }
+
+  /* Return 0 if the function hasn't been specified */
+  if (flag.function.with_int == NULL || flag.function.with_void == NULL)
+    return 0;
 
   /* Return functions output */
   return flag.function.with_int();

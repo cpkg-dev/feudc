@@ -20,10 +20,13 @@
 #include "../include/feudc.h"
 
 int handle_function_run(function_t function) {
+
+  /* Check if function is not NULL then run int function */
   if (function.with_int != NULL) {
     return function.with_int();
   }
 
+  /* Run the void function */
   function.with_void();
 
   return 0;

@@ -94,6 +94,7 @@ int handle_catch_flag(feudc_flag target_flag) {
     return 0;
   }
 
+  /* Run specified function */
   handle_function_run(target_flag.function);
 
   return 0;

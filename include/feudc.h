@@ -39,7 +39,7 @@ typedef union {
 /* feudc flag type definition */
 typedef struct {
   /* Flags You want to check for */
-  char **flags;
+  char *flag;
 
   /* Add a description to your flag (for shell completion) */
   char *description;
@@ -59,7 +59,7 @@ typedef struct feudc_type {
   int (*capture)(int passed_argc, char **passed_argv);
 
   /* Catch a feudc flag, and execute the function if found */
-  int (*catch_flag)(feudc_flag flag);
+  int (*catch_flag)(feudc_flag target_flag);
 
   /* Catch all feudc types (feudc_flag, feudc_option, feudc_oflag, feudc_vflag)
    * at once */

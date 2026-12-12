@@ -23,42 +23,30 @@
 #include <ctype.h>
 #include <stdio.h>
 
-int handle_catch_flag(feudc_flag flag) {
+int handle_catch_flag(feudc_flag target_flag) {
   /* Check essential parts of flag passed have values */
-  if (flag.flags == NULL || flag.flags[0] == NULL || stored_argv == NULL ||
-      stored_argc == 1) {
+  if (target_flag.flag == NULL || stored_argv == NULL || stored_argc == 1) {
     return 1;
   }
-
-  /* Get number of flags in flag.flags array */
-  int flag_number = 0;
 
   /* Array built flags */
   StringVec build_flags;
   vec_init(&build_flags);
 
-  for (int flags = 0; flag.flags[flags] != NULL; flags++) {
-    ++flag_number;
-  }
-
-  /* TEMP: print number of flags passed */
-  // printf("%d\n", flag_number);
-
   /* Setting short flag if set */
-  if (flag.short_flag == true) {
-    for (int i = 0; i < flag_number; i++) {
-      char buffer[512];
-      char sflag = '\0';
+  if (target_flag.short_flag == true) {
+    char buffer[512];
+    char sflag = '\0';
 
-      /* Check if upper was enabled */
-      if (flag.upper_case == true)
-        sflag = (char)toupper((unsigned char)flag.flags[i][0]);
-      else
-        sflag = flag.flags[i][0];
+    /* Check if upper was enabled */
+    if (target_flag.upper_case == true)
+      sflag = (char)toupper((unsigned char)target_flag.flag[0]);
+    else
+      sflag = target_flag.flag[0];
 
-      snprintf(buffer, sizeof(buffer), "-%c", sflag);
-      vec_push(&build_flags, buffer);
-    }
+    snprintf(buffer, sizeof(buffer), "-%c", sflag);
+    // printf("f: %s\n", buffer);
+    vec_push(&build_flags, buffer);
   }
 
   /* Print out the string vector */
@@ -77,9 +65,10 @@ int handle_catch_flag(feudc_flag flag) {
   vec_free(&build_flags);
 
   /* Return 0 if the function hasn't been specified */
-  if (flag.function.with_int == NULL || flag.function.with_void == NULL)
+  if (target_flag.function.with_int == NULL ||
+      target_flag.function.with_void == NULL)
     return 0;
 
   /* Return functions output */
-  return flag.function.with_int();
+  return target_flag.function.with_int();
 }

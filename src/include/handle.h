@@ -23,7 +23,7 @@
 #include "../../include/feudc.h"
 
 /* Handle catch flag */
-int handle_catch_flag(feudc_flag flag);
+int handle_catch_flag(feudc_flag target_flag);
 
 /* Handle catch all feudc types */
 int handle_catch_all(feudc_flag flags[]);

@@ -17,6 +17,7 @@
 */
 
 #include "../include/feudc.h"
+#include "include/function.h"
 #include "include/handle.h"
 #include "include/internal.h"
 #include "include/vector_array.h"
@@ -93,9 +94,7 @@ int handle_catch_flag(feudc_flag target_flag) {
     return 0;
   }
 
-  if (target_flag.function.with_int != NULL) {
-    return target_flag.function.with_int();
-  }
+  handle_function_run(target_flag.function);
 
   return 0;
 }

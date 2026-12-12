@@ -42,7 +42,7 @@ int handle_catch_flag(feudc_flag flag) {
   }
 
   /* TEMP: print number of flags passed */
-  printf("%d\n", flag_number);
+  // printf("%d\n", flag_number);
 
   /* Setting short flag if set */
   if (flag.short_flag == true) {
@@ -64,10 +64,12 @@ int handle_catch_flag(feudc_flag flag) {
   /* Print out the string vector */
   bool found = false;
 
-  for (size_t i = 0; i < build_flags.size || found == true; i++) {
-    printf("[%zu] %s\n", i, build_flags.items[i]);
+  for (size_t i = 0; i < build_flags.size || found == false; i++) {
+    if (build_flags.items[i] == NULL)
+      return 1;
 
-    if (compare() == 0)
+    // printf("[%zu] %s\n", i, build_flags.items[i]);
+    if (compare(build_flags.items[i], stored_argv[i + 1]) == 0)
       found = true;
   }
 

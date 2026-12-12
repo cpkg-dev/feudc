@@ -45,6 +45,7 @@ int vec_push(StringVec *v, const char *s) {
   strcpy(copy, s);
 
   v->items[v->size++] = copy;
+  // copy[strlen(s)] = '0';
   return 0;
 }
 

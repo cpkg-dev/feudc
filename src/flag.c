@@ -22,6 +22,7 @@
 #include "include/vector_array.h"
 #include <ctype.h>
 #include <stdio.h>
+#include <string.h>
 
 int handle_catch_flag(feudc_flag target_flag) {
   /* Check essential parts of flag passed have values */
@@ -33,9 +34,29 @@ int handle_catch_flag(feudc_flag target_flag) {
   StringVec build_flags;
   vec_init(&build_flags);
 
+  char buffer[512];
+
+  /* Setting normal length flag */
+  char lflag[512];
+
+  if (target_flag.upper_case == true) {
+    size_t len = strlen(target_flag.flag);
+    if (len >= sizeof(lflag)) {
+      len = sizeof(lflag) - 1;
+    }
+    for (size_t i = 0; i < len; i++) {
+      lflag[i] = (char)toupper((unsigned char)target_flag.flag[i]);
+    }
+    lflag[len] = '\0';
+  } else {
+    snprintf(lflag, sizeof(lflag), "%s", target_flag.flag);
+  }
+
+  snprintf(buffer, sizeof(buffer), "--%s", lflag);
+  vec_push(&build_flags, buffer);
+
   /* Setting short flag if set */
   if (target_flag.short_flag == true) {
-    char buffer[512];
     char sflag = '\0';
 
     /* Check if upper was enabled */
@@ -45,30 +66,36 @@ int handle_catch_flag(feudc_flag target_flag) {
       sflag = target_flag.flag[0];
 
     snprintf(buffer, sizeof(buffer), "-%c", sflag);
-    // printf("f: %s\n", buffer);
     vec_push(&build_flags, buffer);
   }
 
   /* Print out the string vector */
   bool found = false;
 
-  for (size_t i = 0; i < build_flags.size || found == false; i++) {
-    if (build_flags.items[i] == NULL)
+  for (size_t i = 0; i < build_flags.size && !found; i++) {
+    if (build_flags.items[i] == NULL) {
       return 1;
+    }
 
-    // printf("[%zu] %s\n", i, build_flags.items[i]);
-    if (compare(build_flags.items[i], stored_argv[i + 1]) == 0)
-      found = true;
+    for (size_t j = 1; stored_argv[j] != NULL; j++) {
+      if (compare(build_flags.items[i], stored_argv[j]) == 0) {
+        found = true;
+        break;
+      }
+    }
   }
 
   /* Free the string vector */
   vec_free(&build_flags);
 
-  /* Return 0 if the function hasn't been specified */
-  if (target_flag.function.with_int == NULL ||
-      target_flag.function.with_void == NULL)
+  /* Do not invoke callback if flag was not passed */
+  if (!found) {
     return 0;
+  }
 
-  /* Return functions output */
-  return target_flag.function.with_int();
+  if (target_flag.function.with_int != NULL) {
+    return target_flag.function.with_int();
+  }
+
+  return 0;
 }

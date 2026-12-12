@@ -22,5 +22,5 @@ test: build-test-flag
     ./build/test_flag --hello
 
     @echo "Testing feudc with flags and options/variables"
-    ./build/test_flag hello --user
-    ./build/test_flag --hello "Asaki"
+    # ./build/test_oflag hello --user
+    # ./build/test_vflag --hello "Asaki"

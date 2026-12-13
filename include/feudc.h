@@ -50,6 +50,10 @@ typedef struct {
   /* short flag will use and upper-case of first char instead */
   bool upper_case;
 
+  /* flags triggering from anywhere in the argv array this is
+   * enabled unless you set it to false */
+  bool any_location;
+
   /* Function you want to execute if found */
   function_t function;
 } feudc_flag;

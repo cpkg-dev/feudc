@@ -81,6 +81,18 @@ int handle_catch_flag(feudc_flag target_flag) {
     }
 
     for (size_t j = 1; stored_argv[j] != NULL; j++) {
+      // printf("%s:%s:%s\n", build_flags.items[i], stored_argv[i],
+      // stored_argv[1]);
+      if (target_flag.any_location == false) {
+        if (compare(build_flags.items[i], stored_argv[1]) == 0) {
+          found = true;
+          break;
+        } else {
+          found = false;
+          break;
+        }
+      }
+
       if (compare(build_flags.items[i], stored_argv[j]) == 0) {
         found = true;
         break;

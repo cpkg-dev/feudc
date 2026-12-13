@@ -16,6 +16,7 @@ int main(int argc, char **argv) {
       .description = "The hello flag, say hello",
       .short_flag = true,
       .upper_case = false,
+      .any_location = false,
       .function.with_int = print_hello,
   };
 

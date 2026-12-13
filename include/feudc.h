@@ -54,6 +54,10 @@ typedef struct {
    * enabled unless you set it to false */
   bool any_location;
 
+  /* Set the index of the flag (only works if any_location is set to false),
+   * feudc will check that index if not NULL for your flag */
+  int set_flag_index;
+
   /* Function you want to execute if found */
   function_t function;
 } feudc_flag;

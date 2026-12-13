@@ -24,8 +24,8 @@ test: build-test-flag
     ./build/test_flag -g
     ./build/test_flag --good-day
     
-    ./build/test_flag hello --good-day
-    ./build/test_flag --hello --good-day
+    ./build/test_flag hello --user
+    ./build/test_flag hello good-bye --user
     
     
     @echo "Testing feudc with flags (With oflags and vflags)"

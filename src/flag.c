@@ -27,7 +27,8 @@
 
 int handle_catch_flag(feudc_flag target_flag) {
   /* Check essential parts of flag passed have values */
-  if (target_flag.flag == NULL || stored_argv == NULL || stored_argc == 1) {
+  if (target_flag.flags == NULL || target_flag.flags[0] == NULL ||
+      stored_argv == NULL || stored_argc == 1) {
     return 1;
   }
 
@@ -40,34 +41,34 @@ int handle_catch_flag(feudc_flag target_flag) {
   /* Setting normal length flag */
   char lflag[512];
 
-  if (target_flag.upper_case == true) {
-    size_t len = strlen(target_flag.flag);
-    if (len >= sizeof(lflag)) {
-      len = sizeof(lflag) - 1;
+  for (int i = 0; target_flag.flags[i] != NULL; i++) {
+    if (target_flag.upper_case == true) {
+      size_t len = strlen(target_flag.flags[i]);
+      if (len >= sizeof(lflag)) {
+        len = sizeof(lflag) - 1;
+      }
+      lflag[i] = (char)toupper((unsigned char)target_flag.flags[i][0]);
+      lflag[len] = '\0';
+    } else {
+      snprintf(lflag, sizeof(lflag), "%s", target_flag.flags[i]);
     }
-    for (size_t i = 0; i < len; i++) {
-      lflag[i] = (char)toupper((unsigned char)target_flag.flag[i]);
-    }
-    lflag[len] = '\0';
-  } else {
-    snprintf(lflag, sizeof(lflag), "%s", target_flag.flag);
-  }
 
-  snprintf(buffer, sizeof(buffer), "--%s", lflag);
-  vec_push(&build_flags, buffer);
-
-  /* Setting short flag if set */
-  if (target_flag.short_flag == true) {
-    char sflag = '\0';
-
-    /* Check if upper was enabled */
-    if (target_flag.upper_case == true)
-      sflag = (char)toupper((unsigned char)target_flag.flag[0]);
-    else
-      sflag = target_flag.flag[0];
-
-    snprintf(buffer, sizeof(buffer), "-%c", sflag);
+    snprintf(buffer, sizeof(buffer), "--%s", lflag);
     vec_push(&build_flags, buffer);
+
+    /* Setting short flag if set */
+    if (target_flag.short_flag == true) {
+      char sflag = '\0';
+
+      /* Check if upper was enabled */
+      if (target_flag.upper_case == true)
+        sflag = (char)toupper((unsigned char)target_flag.flags[i][0]);
+      else
+        sflag = target_flag.flags[i][0];
+
+      snprintf(buffer, sizeof(buffer), "-%c", sflag);
+      vec_push(&build_flags, buffer);
+    }
   }
 
   /* Print out the string vector */

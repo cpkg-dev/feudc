@@ -20,7 +20,7 @@
 #include "include/function.h"
 #include "include/handle.h"
 #include "include/internal.h"
-#include "include/vector_array.h"
+#include "include/string_vector.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
@@ -53,6 +53,7 @@ int handle_catch_flag(feudc_flag target_flag) {
       snprintf(lflag, sizeof(lflag), "%s", target_flag.flags[i]);
     }
 
+    /* Push finished flag buffer to string vector */
     snprintf(buffer, sizeof(buffer), "--%s", lflag);
     vec_push(&build_flags, buffer);
 

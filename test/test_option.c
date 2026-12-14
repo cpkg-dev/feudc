@@ -26,21 +26,21 @@ int main(int argc, char **argv) {
 
   /* Make a new feudc flag */
 
-  feudc_option hello_option = {
-      .options = (char *[]){"hello", "good-day", END},
-      .description = "The hello flag, say hello",
+  feudc_option present_option = {
+      .options = (char *[]){"present", "read", END},
+      .description = "The present option, present a fact",
       .function.with_int = print_hello,
   };
 
   feudc_option storyboard_option = {
-      .options = (char *[]){"user", END},
-      .description = "The storyboard option (as a option), say hello",
-      .option_origin = &hello_option,
+      .options = (char *[]){"storyboard", END},
+      .description = "The storyboard option, present the storyboard",
+      .option_origin = &present_option,
       .function.with_void = print_storyboard,
   };
 
   /* Catch one set flag at a time */
-  feudc.catch_option(hello_option);
+  feudc.catch_option(present_option);
   feudc.catch_option(storyboard_option);
 
   /* You can also catch all flags at once here */

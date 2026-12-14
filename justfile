@@ -12,12 +12,17 @@ build-test-flag: build-lib
 
     @echo "Compile the flag test file"
     clang -Wall -Wextra -Wpedantic -O2 test/test_flags.c build/libfeudc.a -o build/test_flag
+    
+build-test-option: build-lib
+    @ # Compile feudc options test file
 
+    @echo "Compile the options test file"
+    clang -Wall -Wextra -Wpedantic -O2 test/test_option.c build/libfeudc.a -o build/test_option
 
-test: build-test-flag
+test: build-test-flag build-test-option
     @ # Test feudc with flags
 
-    @echo "Testing feudc with raw flags"
+    @echo "Testing feudc with flags"
     ./build/test_flag -h
     ./build/test_flag --hello
 
@@ -28,6 +33,9 @@ test: build-test-flag
     ./build/test_flag hello good-bye --user
     
     
-    @echo "Testing feudc with flags (With oflags and vflags)"
-    # ./build/test_oflag hello --user
-    # ./build/test_vflag --hello "Asaki"
+    @echo "Testing feudc with options"
+    ./build/test_option hello
+    ./build/test_option hello storyboard
+    
+    # ./build/test_flag hello --user
+    # ./build/test_flag hello --user

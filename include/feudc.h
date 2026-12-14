@@ -36,8 +36,23 @@ typedef union {
   int (*with_int)(void);
 } function_t;
 
+/* feudc option type definition */
+typedef struct feudc_option {
+  /* Options You want to check for */
+  char **options;
+
+  /* Add a description to your option (for shell completion) */
+  char *description;
+
+  /* Set an origin option for your option to check for before hand */
+  struct feudc_option *option_origin;
+
+  /* Function you want to execute if found */
+  function_t function;
+} feudc_option;
+
 /* feudc flag type definition */
-typedef struct {
+typedef struct feudc_flag {
   /* Flags You want to check for */
   char **flags;
 
@@ -58,24 +73,15 @@ typedef struct {
    * feudc will check that index if not NULL for your flag */
   int set_flag_index;
 
+  /* The origin option that this flag should come after */
+  struct feudc_option *option_origin;
+
+  /* The origin flag that this flag should come after */
+  struct feudc_flag *flag_origin;
+
   /* Function you want to execute if found */
   function_t function;
 } feudc_flag;
-
-/* feudc option type definition */
-typedef struct feudc_option {
-  /* Optionss You want to check for */
-  char **option;
-
-  /* Add a description to your option (for shell completion) */
-  char *description;
-
-  /* Set an origin option for your option to check for before hand */
-  feudc_option *origin;
-
-  /* Function you want to execute if found */
-  function_t function;
-} feudc_option;
 
 typedef struct feudc_type {
   /* Capture unmodified argv and argc */

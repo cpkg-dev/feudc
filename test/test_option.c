@@ -8,7 +8,7 @@ int print_hello(void) {
   return 0;
 }
 
-void print_hello_user(void) {
+void print_storyboard(void) {
   struct passwd *username = getpwuid(getuid());
 
   if (username == NULL) {
@@ -17,6 +17,7 @@ void print_hello_user(void) {
   }
 
   printf("Hello, %s!\n", username->pw_name);
+  printf("This is my story!\n");
 }
 
 int main(int argc, char **argv) {
@@ -31,16 +32,16 @@ int main(int argc, char **argv) {
       .function.with_int = print_hello,
   };
 
-  feudc_option hello_user_option = {
+  feudc_option storyboard_option = {
       .options = (char *[]){"user", END},
-      .description = "The hello option (as a option), say hello",
-      .origin = hello_flag,
-      .function.with_void = print_hello_user,
+      .description = "The storyboard option (as a option), say hello",
+      .option_origin = &hello_option,
+      .function.with_void = print_storyboard,
   };
 
   /* Catch one set flag at a time */
   feudc.catch_option(hello_option);
-  feudc.catch_option(hello_user_option);
+  feudc.catch_option(storyboard_option);
 
   /* You can also catch all flags at once here */
   // feudc.catch_all((feudc_flag[]){hello_flag, END});

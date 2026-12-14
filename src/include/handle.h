@@ -25,6 +25,9 @@
 /* Handle catch flag */
 int handle_catch_flag(feudc_flag target_flag);
 
+/* Handle catch option */
+int handle_catch_option(feudc_option target_option);
+
 /* Handle catch all feudc types */
 int handle_catch_all(feudc_flag flags[]);
 

@@ -37,6 +37,7 @@ int handle_capture(int passed_argc, char **passed_argv) {
 feudc_type feudc = {
     .capture = handle_capture,
     .catch_flag = handle_catch_flag,
+    .catch_option = handle_catch_option,
     .catch_all = handle_catch_all,
     .generate_shell_completion = handle_generate_shell_completion,
 };

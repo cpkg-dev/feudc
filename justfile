@@ -34,8 +34,8 @@ test: build-test-flag build-test-option
     
     
     @echo "Testing feudc with options"
-    ./build/test_option hello
-    ./build/test_option hello storyboard
+    ./build/test_option present
+    ./build/test_option read storyboard
     
     # ./build/test_flag hello --user
     # ./build/test_flag hello --user

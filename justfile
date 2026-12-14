@@ -29,9 +29,9 @@ test: build-test-flag build-test-option
     ./build/test_flag -g
     ./build/test_flag --good-day
     
-    ./build/test_flag hello --user
-    ./build/test_flag hello good-bye --user
-    
+    @echo "Testing feudc with options"
+    ./build/test_option_flag hello --user
+    ./build/test_option_flag --hello --user    
     
     @echo "Testing feudc with options"
     ./build/test_option present

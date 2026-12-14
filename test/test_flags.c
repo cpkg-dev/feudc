@@ -40,7 +40,7 @@ int main(int argc, char **argv) {
       .short_flag = true,
       .upper_case = false,
       .any_location = false,
-      .set_flag_index = 2, /* ./test_flag[0] hello[1] --user[2] */
+      .set_flag_index = 1, /* ./test_flag[0] hello[1] --user[2] */
       .function.with_void = print_hello_user,
   };
 

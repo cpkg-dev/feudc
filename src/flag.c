@@ -99,6 +99,11 @@ int handle_catch_flag(feudc_flag target_flag) {
         }
       }
 
+      /* CHeck if origin flag/option is set */
+      // if (0) {
+      // 0;
+      // }
+
       /* If find the flag then escape to the function runner */
       if (compare(build_flags.items[i], stored_argv[j]) == 0) {
         found = true;

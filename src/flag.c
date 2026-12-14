@@ -100,7 +100,7 @@ int handle_catch_flag(feudc_flag target_flag) {
       }
 
       /* Check if origin flag/option is set */
-      if (0) {
+      if (target_flag.flag_origin != NULL || target_flag.flag_origin != NULL) {
         0;
       }
 

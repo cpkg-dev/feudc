@@ -77,13 +77,15 @@ int handle_catch_flag(feudc_flag target_flag) {
 
   for (size_t i = 0; i < build_flags.size && !found; i++) {
     if (build_flags.items[i] == NULL) {
+      vec_free(&build_flags);
       return 1;
     }
 
     for (size_t j = 1; stored_argv[j] != NULL; j++) {
-      // printf("%s:%s:%s\n", build_flags.items[i], stored_argv[i],
-      // stored_argv[1]);
+
+      /* Check if the any location flagh is set to false */
       if (target_flag.any_location == false) {
+        /* Check if the index was set or default to 1 */
         int arg_index =
             (target_flag.flags != NULL) ? target_flag.set_flag_index : 1;
 
@@ -97,6 +99,7 @@ int handle_catch_flag(feudc_flag target_flag) {
         }
       }
 
+      /* If find the flag then escape to the function runner */
       if (compare(build_flags.items[i], stored_argv[j]) == 0) {
         found = true;
         break;

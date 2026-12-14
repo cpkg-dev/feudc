@@ -62,12 +62,30 @@ typedef struct {
   function_t function;
 } feudc_flag;
 
+/* feudc option type definition */
+typedef struct feudc_option {
+  /* Optionss You want to check for */
+  char **option;
+
+  /* Add a description to your option (for shell completion) */
+  char *description;
+
+  /* Set an origin option for your option to check for before hand */
+  feudc_option *origin;
+
+  /* Function you want to execute if found */
+  function_t function;
+} feudc_option;
+
 typedef struct feudc_type {
   /* Capture unmodified argv and argc */
   int (*capture)(int passed_argc, char **passed_argv);
 
   /* Catch a feudc flag, and execute the function if found */
   int (*catch_flag)(feudc_flag target_flag);
+
+  /* Catch a feudc flag, and execute the function if found */
+  int (*catch_option)(feudc_option target_option);
 
   /* Catch all feudc types (feudc_flag, feudc_option, feudc_oflag, feudc_vflag)
    * at once */

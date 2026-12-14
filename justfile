@@ -39,6 +39,9 @@ test: build-test-flag build-test-option build-test-option-flag
     ./build/test_option_flag read -s
     ./build/test_option_flag read --story
     
+    ./build/test_option_flag -r --story
+    ./build/test_option_flag --read --story
+    
     @echo "Testing feudc with options"
     ./build/test_option present
     ./build/test_option read storyboard

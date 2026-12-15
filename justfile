@@ -28,23 +28,29 @@ build-test-option-flag: build-lib
 test: build-test-flag build-test-option build-test-option-flag
     @ # Test feudc with flags
 
+    @echo
     @echo "Testing feudc with flags"
     ./build/test_flag -h
     ./build/test_flag --hello
+    @echo
 
     ./build/test_flag -g
     ./build/test_flag --good-day
     
+    @echo
     @echo "Testing feudc with options and flags"
     ./build/test_option_flag read -s
     ./build/test_option_flag read --story
+    @echo
     
     ./build/test_option_flag -r --story
     ./build/test_option_flag --read --story
     
+    @echo
     @echo "Testing feudc with options"
     ./build/test_option present
     ./build/test_option read storyboard
+    @echo
     
     # ./build/test_flag hello --user
     # ./build/test_flag hello --user

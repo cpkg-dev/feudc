@@ -25,13 +25,7 @@
 #include <stdio.h>
 #include <string.h>
 
-int handle_catch_flag(feudc_flag target_flag) {
-  /* Check essential parts of flag passed have values */
-  if (target_flag.flags == NULL || target_flag.flags[0] == NULL ||
-      stored_argv == NULL || stored_argc == 1) {
-    return 1;
-  }
-
+StringVec mk_flag(feudc_flag target_flag) {
   /* Array built flags */
   StringVec build_flags;
   vec_init(&build_flags);
@@ -72,53 +66,64 @@ int handle_catch_flag(feudc_flag target_flag) {
     }
   }
 
+  return build_flags;
+}
+
+int handle_catch_flag(feudc_flag target_flag) {
+  /* Check essential parts of flag passed have values */
+  if (target_flag.flags == NULL || target_flag.flags[0] == NULL ||
+      stored_argv == NULL || stored_argc == 1) {
+    return 1;
+  }
+
+  /* Build flags for later comparison */
+  StringVec build_flags = mk_flag(target_flag);
+
   /* Print out the string vector */
   bool found = false;
 
-  for (size_t i = 0; i < build_flags.size && !found; i++) {
-    if (build_flags.items[i] == NULL) {
-      vec_free(&build_flags);
-      return 1;
-    }
+  // for (size_t i = 0; i < build_flags.size && !found; i++) {
+  //   if (build_flags.items[i] == NULL) {
+  //     vec_free(&build_flags);
+  //     return 1;
+  //   }
 
-    for (size_t j = 1; stored_argv[j] != NULL; j++) {
+  //   for (size_t j = 1; stored_argv[j] != NULL; j++) {
 
-      /* Check if the any location flagh is set to false */
-      if (target_flag.any_location == false) {
-        /* Check if the index was set or default to 1 */
-        int arg_index =
-            (target_flag.flags != NULL) ? target_flag.set_flag_index : 1;
+  //     /* Check if the any location flagh is set to false */
+  //     if (target_flag.any_location == false) {
+  //       /* Check if the index was set or default to 1 */
+  //       int arg_index =
+  //           (target_flag.flags != NULL) ? target_flag.set_flag_index : 1;
 
-        if (build_flags.items[i] != NULL && stored_argv[arg_index] != NULL &&
-            compare(build_flags.items[i], stored_argv[arg_index]) == 0) {
-          found = true;
-          break;
-        } else {
-          found = false;
-          break;
-        }
-      }
+  //       if (build_flags.items[i] != NULL && stored_argv[arg_index] != NULL &&
+  //           compare(build_flags.items[i], stored_argv[arg_index]) == 0) {
+  //         found = true;
+  //         break;
+  //       } else {
+  //         found = false;
+  //         break;
+  //       }
+  //     }
 
-      /* Check if origin flag/option is set */
-      // if (target_flag.flag_origin->flags != NULL ||
-      // target_flag.option_origin->options != NULL) {
-      // continue;
-      // }
+  //     if (target_flag.flag_origin != NULL) {
+  //       printf("flag: %s\n", target_flag.flag_origin->flags[0]);
+  //     }
 
-      /* If find the flag then escape to the function runner */
-      if (compare(build_flags.items[i], stored_argv[j]) == 0) {
-        found = true;
-        break;
-      }
-    }
-  }
+  //     /* If find the flag then escape to the function runner */
+  //     if (compare(build_flags.items[i], stored_argv[j]) == 0) {
+  //       found = true;
+  //       break;
+  //     }
+  //   }
+  // }
 
   /* Free the string vector */
   vec_free(&build_flags);
 
   /* Do not invoke callback if flag was not passed */
   if (!found) {
-    return 0;
+    return 1;
   }
 
   /* Run specified function */

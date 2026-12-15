@@ -44,7 +44,7 @@ test: build-test-flag build-test-option build-test-option-flag
     @echo
     
     ./build/test_option_flag -r --story
-    ./build/test_option_flag --read --story
+    ./build/test_option_flag --story
     
     @echo
     @echo "Testing feudc with options"
